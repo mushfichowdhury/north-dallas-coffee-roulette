@@ -41,7 +41,7 @@ test('the names on the wheel do not change when it spins', () => {
   const names = () => [...container.querySelectorAll('svg text')].map((t) => t.textContent)
   const before = names()
   expect(before).toHaveLength(12)
-  expect(before[0]).toMatch(/^Shop \d+$/)
+  expect(before[0]).toMatch(/^Shop \d+Plano$/)
   fireEvent.click(spinButton())
   expect(names()).toEqual(before)
 })

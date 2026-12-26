@@ -100,11 +100,11 @@ refused, or nothing listed is nearby, it says so and points to the city list.
     | Edit shortlist            Skip |
     | 23 shops,                      |
     | equal odds                     |
-    |         .---------.            |
-    |       / Name | Name \          |
-    |      | Name (o) Name |<        |
-    |       \ Name | Name /          |
-    |         '---------'            |
+    |\   Name  /-.                   |
+    | \      /  Name \               |
+    |( )-------- Name |  <           |
+    | /      \  Name /               |
+    |/   Name  \-'                   |
     | [            Spin            ] |
     | 12 of 23 on this wheel,        |
     | dealt at random                |
@@ -114,8 +114,9 @@ refused, or nothing listed is nearby, it says so and points to the city list.
 - Every locked-in shop has the same chance. If there are more than 12, 12 are dealt onto
   the wheel at random before the spin, using the browser's secure random generator. The
   tap then picks one of those at random, and the animation lands on it.
-- Shop names are on the slices, in up to two lines, shortened when long. Branches with the
-  same name show their city or street. Full names and addresses are listed with the wheel.
+- The wheel is a giant dial running off the left edge, so its names are large. Each slice
+  shows the shop and its city, or its street when two same-named shops share a city.
+  Names over 25 characters are shortened. Full names and addresses are listed below.
 - The pointer is on the right, so the winning name stops level and readable.
 - A spin takes about 4 seconds and can be skipped (my call).
 - With reduced motion on, the winner fades in without spinning.
@@ -127,9 +128,9 @@ Name, rating, reviews, price, today's hours, address and one photo, then:
 - **Not this one**: removes the winner and spins again.
 
 ## Look and feel (your colors, my direction)
-**Clean and modern** (chosen after seeing a roadside-sign version): flat color, one bold
-rounded typeface (Gabarito), generous space, and no decoration around the wheel. The
-wheel is the one showpiece, with a coffee bean at its center.
+**Clean and modern, with a giant dial** (chosen from three mockups): flat color, tall
+narrow headlines (Barlow Condensed) with Barlow for details, generous space, and no
+decoration around the wheel. The dial is the one showpiece.
 
 | Color | Use |
 |---|---|

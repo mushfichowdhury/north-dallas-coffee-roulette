@@ -9,7 +9,8 @@
   --color-brown: #4a2a1a;
   --color-white: #ffffff;
   --color-transparent: transparent;
-  --font-sans: 'Gabarito Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-sans: Barlow, 'Helvetica Neue', Arial, sans-serif;
 }
 
 @layer base {
@@ -17,13 +18,15 @@
     background: var(--color-cream);
     color: var(--color-brown);
     font-size: 106.25%;
+    font-weight: 500;
     line-height: 1.4;
   }
   h1,
   h2 {
+    font-family: var(--font-display);
     font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.02em;
+    line-height: 0.88;
+    letter-spacing: -0.005em;
     text-wrap: balance;
   }
   button,
@@ -31,6 +34,11 @@
   select,
   label {
     cursor: pointer;
+  }
+  /* Headings take focus when a screen opens, but they aren't controls. */
+  h1:focus {
+    outline: none;
+    box-shadow: none;
   }
   /* Brown line with a cream halo, so focus shows on every background. */
   :focus-visible {
@@ -43,13 +51,15 @@
 @layer components {
   /* The one main action on each screen. */
   .main-button {
-    min-height: 3.5rem;
+    min-height: 3.75rem;
     padding: 0.5rem 2rem;
-    border-radius: 999px;
+    border-radius: 0.5rem;
     background: var(--color-rust);
+    font-family: var(--font-display);
     color: var(--color-white);
-    font-size: 1.35rem;
-    font-weight: 700;
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.1;
   }
   .main-button[aria-disabled='true'] {
     background: var(--color-brown);
