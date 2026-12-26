@@ -12,7 +12,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "check-cities": "tsx --env-file-if-exists=.env.local scripts/check-cities.ts"
   },
   "dependencies": {
     "@fontsource/barlow": "^6.0.0",
@@ -34,6 +35,7 @@
     "jsdom": "^31.3.0",
     "playwright-core": "1.63.0",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
