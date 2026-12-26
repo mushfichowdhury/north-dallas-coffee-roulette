@@ -4,6 +4,7 @@ import { GoogleCredit } from '../components/GoogleCredit'
 import { Heading } from '../components/Heading'
 import { Wheel } from '../components/Wheel'
 import { WheelKey } from '../components/WheelKey'
+import { fitWords } from '../domain/format'
 import { dealWheel, drawShop, secureRandomInt, type RandomInt } from '../domain/draw'
 
 /** Long enough to see who won before the result takes over. */
@@ -38,12 +39,13 @@ export function SpinScreen({ state, dispatch, random = secureRandomInt }: Props)
   }, [landed])
 
   const total = locked.length
+  const title = landed && draw ? draw.winner.name : `${total} shops, equal odds`
   const summary =
     wheel.length === total ? `All ${total} are on the wheel` : `${wheel.length} of ${total} on this wheel, dealt at random`
 
   return (
     <main className="md:grid md:grid-cols-[58%_minmax(0,1fr)] md:grid-rows-[auto_1fr]">
-      <div className="px-5 pt-2 md:col-start-2 md:px-0 md:pt-6 md:pr-8 lg:pr-12">
+      <div className="@container mx-5 pt-2 md:col-start-2 md:mr-8 md:ml-0 md:pt-6 lg:mr-12">
         <div className="-mx-3 flex justify-between">
           <button type="button" className="text-button" onClick={() => dispatch({ type: 'goTo', screen: 'filter' })}>
             Edit shortlist
@@ -55,7 +57,7 @@ export function SpinScreen({ state, dispatch, random = secureRandomInt }: Props)
           )}
         </div>
         <Heading className="mt-2 flex min-h-[1.76em] items-end text-[clamp(3.25rem,17.5vw,4.25rem)] break-words md:mt-[4dvh] md:text-[clamp(2.75rem,min(8.6vw,17dvh),6.5rem)]">
-          <span className="min-w-0">{landed && draw ? draw.winner.name : `${total} shops, equal odds`}</span>
+          <span className="min-w-0" style={{ fontSize: fitWords(title, '1em') }}>{title}</span>
         </Heading>
       </div>
 

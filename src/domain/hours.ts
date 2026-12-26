@@ -1,3 +1,4 @@
+import { clockTime } from './format.js'
 import type { Shop } from './types.js'
 
 export type OpenStatus = { open: boolean | null; closesAt: Date | null }
@@ -22,4 +23,23 @@ export function opensForAnother(shop: Shop, now: Date, minutes: number): boolean
   const { open, closesAt } = openStatus(shop, now)
   if (open === null) return null
   return closesAt !== null && closesAt.getTime() - now.getTime() >= minutes * 60_000
+}
+
+const DALLAS_DAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' })
+const ALL_DAY_MS = 24 * 3_600_000
+
+/** Google sends about a week of hours, so a shop that never closes looks open for days. */
+export const isAlwaysOpen = (closesAt: Date, now: Date) => closesAt.getTime() - now.getTime() > ALL_DAY_MS
+
+/** Today's hours in Dallas, or null when Google doesn't say. */
+export function todaysHours(shop: Shop, now: Date): string | null {
+  if (!shop.hours) return null
+  const { closesAt } = openStatus(shop, now)
+  if (closesAt && isAlwaysOpen(closesAt, now)) return 'Open 24 hours'
+  const today = DALLAS_DAY.format(now)
+  const spans = shop.hours
+    .map((h) => ({ open: new Date(h.open), close: new Date(h.close) }))
+    .filter((s) => DALLAS_DAY.format(s.open) === today || (s.open <= now && now < s.close))
+    .sort((a, b) => a.open.getTime() - b.open.getTime())
+  return spans.map((s) => `${clockTime(s.open)} to ${clockTime(s.close)}`).join(', ') || 'Closed today'
 }

@@ -1,6 +1,6 @@
 export function SampleBanner() {
   return (
-    <p className="bg-gold px-4 py-1.5 text-center text-sm font-medium">
+    <p className="bg-gold text-brown px-4 py-1.5 text-center text-sm font-medium">
       Sample data. These shops are made up.
     </p>
   )

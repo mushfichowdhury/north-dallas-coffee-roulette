@@ -9,6 +9,7 @@ import { CitiesScreen } from './screens/CitiesScreen'
 import { FilterScreen } from './screens/FilterScreen'
 import { PasscodeScreen } from './screens/PasscodeScreen'
 import { PrivacyScreen } from './screens/PrivacyScreen'
+import { ResultScreen } from './screens/ResultScreen'
 import { SpinScreen } from './screens/SpinScreen'
 
 function useHash() {
@@ -65,12 +66,14 @@ export function App() {
       case 'cities': return <CitiesScreen state={state} dispatch={dispatch} />
       case 'filter': return <FilterScreen state={state} dispatch={dispatch} />
       case 'spin': return <SpinScreen state={state} dispatch={dispatch} />
+      case 'result': return <ResultScreen key={state.draw?.winner.id} state={state} dispatch={dispatch} />
       default: return <main className="grow" />
     }
   }
 
+  const onBrown = state.screen === 'result' && !privacy && !problem
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className={`flex min-h-dvh flex-col ${onBrown ? 'on-brown' : ''}`}>
       {state.sample && <SampleBanner />}
       {screen()}
       {!privacy && (
