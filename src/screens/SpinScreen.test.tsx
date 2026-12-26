@@ -118,3 +118,13 @@ test('edit shortlist goes back to the filters', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Edit shortlist' }))
   expect(current).toMatchObject({ screen: 'filter', locked: { length: 3 } })
 })
+
+test('coming back mid-spin keeps the same wheel and winner', async () => {
+  const locked = shops(23)
+  const wheel = locked.slice(11)
+  const draw = { winner: wheel[3], wheel, winnerIndex: 3 }
+  render(<SpinScreen state={{ ...initialState, screen: 'spin', locked, draw }} random={random} dispatch={() => {}} />)
+  expect(screen.getAllByRole('listitem').map((li) => li.textContent)).toEqual(wheel.map((s) => expect.stringContaining(s.name)))
+  await pass(4100)
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Shop 14')
+})

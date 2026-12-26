@@ -15,7 +15,7 @@ type Props = { state: State; dispatch: Dispatch<Action>; random?: RandomInt }
 
 export function SpinScreen({ state, dispatch, random = secureRandomInt }: Props) {
   const { locked, draw, autoSpin } = state
-  const [wheel] = useState(() => dealWheel(locked, random))
+  const [wheel] = useState(() => draw?.wheel ?? dealWheel(locked, random))
   const [landed, setLanded] = useState(false)
   // Set at once, before React re-renders, so a double tap can't draw twice.
   const spinning = useRef(false)

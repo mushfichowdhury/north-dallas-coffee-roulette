@@ -119,8 +119,10 @@
   /* A checkbox or radio drawn as a tile. The input inside stays real, just hidden. */
   .choice {
     display: inline-flex;
+    min-width: 2.75rem;
     min-height: 2.75rem;
     align-items: center;
+    justify-content: center;
     padding: 0.2rem 0.85rem;
     border: 2px solid var(--color-brown);
     border-radius: 0.5rem;

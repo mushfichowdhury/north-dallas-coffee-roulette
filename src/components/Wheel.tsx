@@ -31,7 +31,7 @@ export function Wheel({ shops, draw, onLanded }: Props) {
   const labels = useMemo(() => wheelLabels(shops), [shops])
   const count = shops.length
   const colors = sliceColors(count)
-    // At rest the first name already reads level at the pointer.
+  // At rest the first name already reads level at the pointer.
   const rest = landingRotation(0, 0, count, 0)
 
   useEffect(() => {
