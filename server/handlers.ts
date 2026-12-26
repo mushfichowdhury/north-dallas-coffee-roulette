@@ -1,6 +1,7 @@
 import { CITIES, overlaps, rectAround, searchRects, splitRect, type Rect } from '../src/domain/cities.js'
 import { milesBetween } from '../src/domain/filters.js'
 import type { ApiErrorCode, LatLng, SessionInfo, Shop, ShopsResponse } from '../src/domain/types.js'
+import { sampleShops } from './sample.js'
 import { GoogleError, photoUrl, searchGoogle, toShop } from './google.js'
 import { accessMode, createSession, hasSession, isBlocked, passcodeMatches, recordWrongTry, type Env } from './session.js'
 
@@ -66,8 +67,12 @@ export async function handleShops(req: Request, env: Env, fetcher: typeof fetch 
   if (!hasSession(req, env, new Date())) return fail('unauthorized')
   const search = planSearch(await readBody(req))
   if (!search) return fail('bad_request')
+  if (!env.GOOGLE_PLACES_KEY) {
+    const shops = sampleShops(new Date()).filter(search.keep)
+    return json({ shops, mayBeIncomplete: false, sample: true } satisfies ShopsResponse)
+  }
   try {
-    const { places, mayBeIncomplete } = await searchGoogle(search.rects, env.GOOGLE_PLACES_KEY!, fetcher)
+    const { places, mayBeIncomplete } = await searchGoogle(search.rects, env.GOOGLE_PLACES_KEY, fetcher)
     const shops = places.map(toShop).filter((s): s is Shop => s !== null && search.keep(s))
     return json({ shops, mayBeIncomplete, sample: false } satisfies ShopsResponse)
   } catch (e) {
