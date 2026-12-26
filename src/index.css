@@ -72,6 +72,26 @@
     color: var(--color-cream);
     cursor: default;
   }
+  .sheet {
+    width: min(100%, 38rem);
+    max-width: none;
+    max-height: 88dvh;
+    margin: auto auto 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 1rem 1rem 0 0;
+    background: var(--color-cream);
+    color: var(--color-brown);
+  }
+  .sheet::backdrop {
+    background: rgb(74 42 26 / 0.6);
+  }
+  @media (width >= 48rem) {
+    .sheet {
+      margin: auto;
+      border-radius: 1rem;
+    }
+  }
   /* A checkbox or radio drawn as a tile. The input inside stays real, just hidden. */
   .choice {
     display: inline-flex;
@@ -90,7 +110,8 @@
     border-style: dashed;
     cursor: not-allowed;
   }
-  .choice:has(:focus-visible) {
+  .choice:has(:focus-visible),
+  .choice:focus-visible {
     outline: 3px solid var(--color-brown);
     outline-offset: 3px;
   }

@@ -6,6 +6,7 @@ import { Heading } from './components/Heading'
 import { SampleBanner } from './components/SampleBanner'
 import type { ApiErrorCode } from './domain/types'
 import { CitiesScreen } from './screens/CitiesScreen'
+import { FilterScreen } from './screens/FilterScreen'
 import { PasscodeScreen } from './screens/PasscodeScreen'
 import { PrivacyScreen } from './screens/PrivacyScreen'
 import { SpinScreen } from './screens/SpinScreen'
@@ -52,7 +53,9 @@ export function App() {
     }
   }, [])
   useEffect(() => void start(), [start])
-  useEffect(() => window.scrollTo(0, 0), [state.screen, privacy])
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [state.screen, privacy])
 
   const screen = () => {
     if (privacy) return <PrivacyScreen />
@@ -60,6 +63,7 @@ export function App() {
     switch (state.screen) {
       case 'passcode': return <PasscodeScreen dispatch={dispatch} />
       case 'cities': return <CitiesScreen state={state} dispatch={dispatch} />
+      case 'filter': return <FilterScreen state={state} dispatch={dispatch} />
       case 'spin': return <SpinScreen state={state} dispatch={dispatch} />
       default: return <main className="grow" />
     }
