@@ -1,4 +1,4 @@
-import type { Shop } from './types'
+import type { Shop } from './types.js'
 
 export type OpenStatus = { open: boolean | null; closesAt: Date | null }
 

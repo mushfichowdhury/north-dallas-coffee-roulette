@@ -1,5 +1,5 @@
-import { openStatus, opensForAnother } from './hours'
-import type { Context, FilterKey, Filters, LatLng, Shop, Sort } from './types'
+import { openStatus, opensForAnother } from './hours.js'
+import type { Context, FilterKey, Filters, LatLng, Shop, Sort } from './types.js'
 
 export const NO_FILTERS: Filters = {
   minRating: null, minReviews: null, prices: [], open: 'any', maxMiles: null, amenities: [], confirmedOnly: false,

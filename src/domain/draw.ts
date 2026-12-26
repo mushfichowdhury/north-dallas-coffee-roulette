@@ -1,4 +1,4 @@
-import type { Shop } from './types'
+import type { Shop } from './types.js'
 
 export type RandomInt = (maxExclusive: number) => number
 export type Draw = { winner: Shop; wheel: Shop[]; winnerIndex: number }
