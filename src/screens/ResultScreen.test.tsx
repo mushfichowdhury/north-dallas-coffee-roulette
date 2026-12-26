@@ -53,8 +53,31 @@ test('directions go to the exact shop; sample shops have none', async () => {
   expect(screen.getByText('This is a sample shop, so there are no directions.')).toBeInTheDocument()
 })
 
+/** Buttons ignore taps for a moment after the screen opens. */
+const settle = () => act(async () => { await new Promise((r) => setTimeout(r, 650)) })
+
+test('a double tap cannot reject a shop nobody has seen', async () => {
+  const only = makeShop({ id: 'a' })
+  await show(only, { locked: [only] })
+  fireEvent.click(screen.getByRole('button', { name: 'Not this one' }))
+  expect(dispatch).not.toHaveBeenCalled()
+  await settle()
+  fireEvent.click(screen.getByRole('button', { name: 'Not this one' }))
+  expect(dispatch).toHaveBeenCalledTimes(1)
+})
+
+test('seeing the same winner again reuses its photo', async () => {
+  const winner = makeShop({ photo: { ...photo, name: 'places/a/photos/again' } })
+  await show(winner)
+  document.body.innerHTML = ''
+  await show(winner)
+  expect(screen.getByRole('img')).toBeInTheDocument()
+  expect(fetcher).toHaveBeenCalledTimes(1)
+})
+
 test('spin again and not this one', async () => {
   await show(makeShop({ id: 'a' }))
+  await settle()
   fireEvent.click(screen.getByRole('button', { name: 'Spin again' }))
   fireEvent.click(screen.getByRole('button', { name: 'Not this one' }))
   expect(dispatch.mock.calls.map(([a]) => a.type)).toEqual(['spinAgain', 'notThisOne'])
@@ -77,7 +100,7 @@ test('one photo request, with the photographer credited', async () => {
 
 test('a photo that fails leaves everything else alone', async () => {
   fetcher.mockResolvedValue(Response.json({ error: 'google_failed' }, { status: 502 }))
-  await show(makeShop({ photo }))
+  await show(makeShop({ photo: { ...photo, name: 'places/a/photos/broken' } }))
   expect(screen.queryByRole('img')).toBeNull()
   expect(screen.getByRole('link', { name: 'Get directions' })).toBeInTheDocument()
 })

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useReducer, useState } from 'react'
 import { ApiFailure, getSession } from './app/client'
 import { initialState, reduce } from './app/state'
+import { useBackButton } from './app/useBackButton'
 import { useShops } from './app/useShops'
 import { Heading } from './components/Heading'
 import { SampleBanner } from './components/SampleBanner'
@@ -43,6 +44,7 @@ export function App() {
   const [problem, setProblem] = useState<ApiErrorCode | null>(null)
   const privacy = useHash() === '#privacy'
   useShops(state, dispatch)
+  useBackButton(state, dispatch)
 
   const start = useCallback(async () => {
     setProblem(null)

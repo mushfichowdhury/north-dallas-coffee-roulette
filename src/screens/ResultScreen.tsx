@@ -11,6 +11,12 @@ import type { Shop, ShopPhoto } from '../domain/types'
 
 type Props = { state: State; dispatch: Dispatch<Action> }
 
+/** The next result puts its buttons in the same place, so a double tap would reject a shop unseen. */
+const IGNORE_TAPS_MS = 600
+
+/** Photo links already paid for on this visit. Memory only. */
+const photoUrls = new Map<string, string>()
+
 const SHORT_NAME = 'clamp(3.5rem, 12vw, 8.5rem)'
 const LONG_NAME = 'clamp(3rem, 6.5vw, 5.5rem)'
 
@@ -23,13 +29,15 @@ const Out = ({ href, children }: { href: string; children: string }) =>
   href ? <a href={href} target="_blank" rel="noreferrer" className="underline underline-offset-4">{children}</a> : <>{children}</>
 
 function Photo({ photo, alt }: { photo: ShopPhoto; alt: string }) {
-  const [url, setUrl] = useState<string | null>(null)
+  const [url, setUrl] = useState(() => photoUrls.get(photo.name) ?? null)
   useEffect(() => {
+    if (photoUrls.has(photo.name)) return
     let wanted = true
     // Wait a tick so React's development double-run can't pay for the photo twice.
     void Promise.resolve().then(async () => {
       if (!wanted) return
       const found = await fetchPhoto(photo.name).catch(() => null)
+      if (found) photoUrls.set(photo.name, found)
       if (wanted) setUrl(found)
     })
     return () => { wanted = false }
@@ -56,6 +64,10 @@ function Detail({ term, children }: { term: string; children: ReactNode }) {
 
 export function ResultScreen({ state, dispatch }: Props) {
   const now = useNow()
+  const [openedAt] = useState(() => performance.now())
+  const act = (type: 'spinAgain' | 'notThisOne') => {
+    if (performance.now() - openedAt > IGNORE_TAPS_MS) dispatch({ type })
+  }
   if (!state.draw) return null
   const { winner } = state.draw
   const { rating, reviewCount, price } = winner
@@ -81,9 +93,9 @@ export function ResultScreen({ state, dispatch }: Props) {
             )}
             <div className="mt-3 flex flex-wrap gap-3 *:grow *:basis-32">
               {state.locked.length > 1 && (
-                <button type="button" className="second-button" onClick={() => dispatch({ type: 'spinAgain' })}>Spin again</button>
+                <button type="button" className="second-button" onClick={() => act('spinAgain')}>Spin again</button>
               )}
-              <button type="button" className="second-button" onClick={() => dispatch({ type: 'notThisOne' })}>Not this one</button>
+              <button type="button" className="second-button" onClick={() => act('notThisOne')}>Not this one</button>
             </div>
             <GoogleCredit sample={state.sample} />
           </div>

@@ -138,15 +138,16 @@ function dallasToUtc(p: Point): number | null {
   return wall - dallasOffset(wall - dallasOffset(wall))
 }
 
-const WEEK_MS = 7 * 24 * 60 * 60 * 1000
+const DAY_MS = 24 * 60 * 60 * 1000
+const WEEK_MS = 7 * DAY_MS
 
 function toHours(place: GooglePlace): OpenInterval[] | null {
   const periods = place.currentOpeningHours?.periods
   if (!periods) return null
   return periods.flatMap((p) => {
-    const open = dallasToUtc(p.open)
+    // Always-open places have one period with no closing time, which may come without a date.
+    const open = dallasToUtc(p.open) ?? (p.close ? null : Date.now() - DAY_MS)
     if (open === null) return []
-    // Google leaves out the closing time for places that never close.
     const close = p.close ? dallasToUtc(p.close) : open + WEEK_MS
     return close === null ? [] : [{ open: new Date(open).toISOString(), close: new Date(close).toISOString() }]
   })

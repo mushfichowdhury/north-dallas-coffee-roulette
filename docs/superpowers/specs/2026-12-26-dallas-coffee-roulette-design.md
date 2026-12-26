@@ -127,6 +127,9 @@ Name, rating, reviews, price, today's hours, address and one photo, then:
 - **Spin again**: same shortlist.
 - **Not this one**: removes the winner and spins again.
 
+The browser's Back button moves one screen at a time (a result goes back to the shortlist)
+and keeps loaded shops, so it never costs another search.
+
 ## Look and feel (your colors, my direction)
 **Clean and modern, with a giant dial** (chosen from three mockups): flat color, tall
 narrow headlines (Barlow Condensed) with Barlow for details, generous space, and no

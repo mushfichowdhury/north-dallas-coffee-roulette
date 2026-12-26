@@ -132,3 +132,14 @@ test('a photo is kept only with an author to credit', () => {
     .toEqual({ name: photo.name, authorName: 'Ann', authorUrl: 'https://maps.google.com/ann', sourceUrl: photo.googleMapsUri })
   expect(toShop(place({ photos: [photo] }))!.photo).toBeNull()
 })
+
+test('a shop that never closes counts as open even if Google sends no date', () => {
+  const place = {
+    id: 'x', displayName: { text: 'X' }, types: ['coffee_shop'], location: { latitude: 33, longitude: -96.7 },
+    addressComponents: [{ longText: 'Plano', types: ['locality'] }],
+    currentOpeningHours: { periods: [{ open: { day: 0, hour: 0, minute: 0 } }] },
+  }
+  const [span] = toShop(place)!.hours!
+  expect(Date.parse(span.open)).toBeLessThanOrEqual(Date.now())
+  expect(Date.parse(span.close) - Date.now()).toBeGreaterThan(24 * 3_600_000)
+})

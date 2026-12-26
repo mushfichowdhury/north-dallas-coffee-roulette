@@ -1,3 +1,4 @@
+import { openedHere } from '../app/useBackButton'
 import { Heading } from '../components/Heading'
 
 const link = 'font-bold underline decoration-2 underline-offset-4'
@@ -5,7 +6,14 @@ const link = 'font-bold underline decoration-2 underline-offset-4'
 export function PrivacyScreen() {
   return (
     <main className="mx-auto w-full max-w-2xl grow px-5 pt-6 pb-12">
-      <a href="#" className="text-button -ml-3 inline-flex items-center">Back to coffee</a>
+      <a
+        href="#" className="text-button -ml-3 inline-flex items-center"
+        onClick={(e) => {
+          if (!openedHere()) return
+          e.preventDefault()
+          history.back()
+        }}
+      >Back to coffee</a>
       <Heading className="mt-4 text-[clamp(3.25rem,15vw,5.5rem)]">Privacy and terms</Heading>
       <div className="mt-6 space-y-4 text-lg">
         <p>This is a small site for friends. It has no accounts, ads or tracking.</p>
