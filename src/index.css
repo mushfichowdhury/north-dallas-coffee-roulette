@@ -61,10 +61,38 @@
     font-weight: 800;
     line-height: 1.1;
   }
+  .main-button:disabled {
+    background: transparent;
+    box-shadow: inset 0 0 0 2px var(--color-brown);
+    color: var(--color-brown);
+    cursor: not-allowed;
+  }
   .main-button[aria-disabled='true'] {
     background: var(--color-brown);
     color: var(--color-cream);
     cursor: default;
+  }
+  /* A checkbox or radio drawn as a tile. The input inside stays real, just hidden. */
+  .choice {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    padding: 0.2rem 0.85rem;
+    border: 2px solid var(--color-brown);
+    border-radius: 0.5rem;
+    line-height: 1.1;
+  }
+  .choice:has(:checked) {
+    background: var(--color-brown);
+    color: var(--color-gold);
+  }
+  .choice:has(:disabled) {
+    border-style: dashed;
+    cursor: not-allowed;
+  }
+  .choice:has(:focus-visible) {
+    outline: 3px solid var(--color-brown);
+    outline-offset: 3px;
   }
   .text-button {
     min-height: 2.75rem;
