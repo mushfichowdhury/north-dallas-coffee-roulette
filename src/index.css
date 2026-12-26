@@ -1,1 +1,73 @@
 @import 'tailwindcss';
+
+@theme {
+  --color-*: initial;
+  --color-cream: #f2e7cb;
+  --color-rust: #c54f2d;
+  --color-gold: #eebf43;
+  --color-sage: #94b38a;
+  --color-brown: #4a2a1a;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --font-sign: 'Sansita Swashed Variable', cursive;
+  --font-sans: 'Overpass Variable', 'Helvetica Neue', Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-cream);
+    color: var(--color-brown);
+    font-size: 106.25%;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-sign);
+    font-weight: 700;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  button,
+  summary,
+  select,
+  label {
+    cursor: pointer;
+  }
+  /* Brown line with a cream halo, so focus shows on every background. */
+  :focus-visible {
+    outline: 3px solid var(--color-brown);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--color-cream);
+  }
+}
+
+@layer components {
+  /* A painted plank: the main action on each screen. */
+  .plank {
+    min-height: 3.5rem;
+    padding: 0.55rem 2rem 0.45rem;
+    border: 3px solid var(--color-cream);
+    border-radius: 0.5rem;
+    outline: 3px solid var(--color-brown);
+    background: var(--color-rust);
+    color: var(--color-white);
+    font-family: var(--font-sign);
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .plank:focus-visible {
+    outline-width: 6px;
+    outline-offset: 0;
+  }
+  .plank:active:not([aria-disabled='true']) {
+    transform: translateY(2px);
+  }
+  .text-button {
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+}
