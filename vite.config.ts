@@ -2,7 +2,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { loadEnv } from 'vite'
 import { defineConfig } from 'vitest/config'
-import { apiPlugin } from './dev/apiPlugin'
+import { apiPlugin } from './dev/apiPlugin.ts'
 
 export default defineConfig(({ mode }) => {
   const { GOOGLE_PLACES_KEY, APP_PASSCODE, SESSION_SECRET } = loadEnv(mode, process.cwd(), '')
