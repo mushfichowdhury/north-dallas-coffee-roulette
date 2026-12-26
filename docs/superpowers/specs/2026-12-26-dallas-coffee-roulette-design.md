@@ -97,24 +97,26 @@ refused, or nothing listed is nearby, it says so and points to the city list.
 ### 3. Lock in and spin
 
     +--------------------------------+
-    | 23 shops in. Equal odds.       |
-    |              v                 |
+    | Edit shortlist            Skip |
+    | 23 shops,                      |
+    | equal odds                     |
     |         .---------.            |
-    |       /  \   |   /  \          |
-    |      |----- (o) -----|         |
-    |       \  /   |   \  /          |
+    |       / Name | Name \          |
+    |      | Name (o) Name |<        |
+    |       \ Name | Name /          |
     |         '---------'            |
-    | 12 of 23 on this wheel         |
-    |           [ Spin ]             |
-    | Edit shortlist                 |
+    | [            Spin            ] |
+    | 12 of 23 on this wheel,        |
+    | dealt at random                |
     +--------------------------------+
 
 - At least 2 shops are needed. With 1, the site offers it directly.
-- Every locked-in shop has the same chance. The winner is picked first with the
-  browser's secure random generator. If there are more than 12, 11 others are drawn
-  at random to fill the wheel. The animation then lands on the winner.
-- Wheel slices are numbered and matched to a list beside or below the wheel, so
-  long names stay readable.
+- Every locked-in shop has the same chance. If there are more than 12, 12 are dealt onto
+  the wheel at random before the spin, using the browser's secure random generator. The
+  tap then picks one of those at random, and the animation lands on it.
+- Shop names are on the slices, in up to two lines, shortened when long. Branches with the
+  same name show their city or street. Full names and addresses are listed with the wheel.
+- The pointer is on the right, so the winning name stops level and readable.
 - A spin takes about 4 seconds and can be skipped (my call).
 - With reduced motion on, the winner fades in without spinning.
 
@@ -125,18 +127,17 @@ Name, rating, reviews, price, today's hours, address and one photo, then:
 - **Not this one**: removes the winner and spins again.
 
 ## Look and feel (your colors, my direction)
-**Hand-painted roadside sign** in your five colors: warm, sunny and a little retro.
-Bold sign-painter lettering for headings, with a plain, readable face for details.
-The wheel is the one showpiece: a painted sign seen from above, with a spoon as
-pointer. Everything around it stays quiet.
+**Clean and modern** (chosen after seeing a roadside-sign version): flat color, one bold
+rounded typeface (Gabarito), generous space, and no decoration around the wheel. The
+wheel is the one showpiece, with a coffee bean at its center.
 
 | Color | Use |
 |---|---|
 | Cream `#F2E7CB` | Page background |
-| Rust `#C54F2D` | Spin button, pointer, large headings, wheel slices |
+| Rust `#C54F2D` | Main buttons, wheel slices |
 | Gold `#EEBF43` | Selected filters, winner highlight, wheel slices |
-| Sage `#94B38A` | Open-now tags, quiet panels, wheel slices |
-| Dark brown `#4A2A1A` | All body text, outlines, focus rings, wheel rim and hub, result screen background |
+| Sage `#94B38A` | Open-now tags, wheel slices |
+| Dark brown `#4A2A1A` | All text, focus rings, pointer, wheel slices, result screen background |
 
 Dark brown carries the small text. Measured contrast:
 
@@ -150,9 +151,8 @@ Dark brown carries the small text. Measured contrast:
 | Dark brown on rust | 2.76:1 | Never for text; put a cream edge between them |
 | Gold or sage on cream | 1.40:1 / 1.88:1 | Never for text or as the only edge of a control |
 
-Wheel slices rotate rust, gold, sage and cream with dark brown and cream dividers, adjusted so no
-two neighbors match. Exact fonts are settled in the build with the frontend design
-skill, and you see the wheel screen before the remaining screens follow.
+Wheel slices rotate rust, gold, sage and dark brown with cream gaps, adjusted so no two
+neighbors match. You see the wheel screen before the remaining screens follow.
 
 Copy is short and friendly, for example "Lock in 23 shops" and "Not this one".
 
@@ -170,7 +170,7 @@ announced to screen readers, 44px touch targets, and no meaning by color alone.
 | Photo | Fetches the winner's photo without exposing the key |
 | Cities | Search rectangles for each city |
 | Filters | Pure function: shops + filters in, matches out |
-| Draw | Pure function: shortlist in, winner + wheel slices out |
+| Draw | Pure functions: shortlist in, wheel out; wheel in, winner out |
 | Screens | Cities, filter, spin, result |
 
 **Search details:** Text Search (New) for "coffee shop", limited to a
@@ -231,5 +231,5 @@ Richardson) split into 4 rectangles each. Real counts come from tuning with your
 3. A Vercel account when you are ready to publish.
 
 ## Left to the builder
-City rectangles, component structure, animation technique, and final fonts
+City rectangles, component structure, and animation technique,
 within the direction above.

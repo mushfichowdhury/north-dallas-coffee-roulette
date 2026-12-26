@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { useReducer } from 'react'
 import { initialState, reduce, type Action, type State } from '../app/state'
 import type { Shop } from '../domain/types'
@@ -31,12 +31,19 @@ afterEach(() => vi.useRealTimers())
 
 test('says how many shops are in and that odds are equal', () => {
   show(shops(23))
-  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('23 shops in. Equal odds.')
-  expect(screen.getByText('12 of the 23 go on the wheel, picked at random.')).toBeInTheDocument()
-  expect(screen.getAllByRole('listitem')).toHaveLength(23)
-  fireEvent.click(spinButton())
-  expect(screen.getByText('12 of 23 on this wheel')).toBeInTheDocument()
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('23 shops, equal odds')
+  expect(screen.getByText('12 of 23 on this wheel, dealt at random')).toBeInTheDocument()
   expect(screen.getAllByRole('listitem')).toHaveLength(12)
+})
+
+test('the names on the wheel do not change when it spins', () => {
+  const { container } = show(shops(23))
+  const names = () => [...container.querySelectorAll('svg text')].map((t) => t.textContent)
+  const before = names()
+  expect(before).toHaveLength(12)
+  expect(before[0]).toMatch(/^Shop \d+$/)
+  fireEvent.click(spinButton())
+  expect(names()).toEqual(before)
 })
 
 test('a short list goes on the wheel whole', () => {
@@ -46,9 +53,8 @@ test('a short list goes on the wheel whole', () => {
 
 test('branches of one chain can be told apart by address', () => {
   show([makeShop({ id: 'a', name: 'Chain', address: '1 Elm St, Plano, TX' }), makeShop({ id: 'b', name: 'Chain', address: '9 Oak St, Allen, TX' })])
-  const rows = screen.getAllByRole('listitem')
-  expect(within(rows[0]).getByText('1 Elm St, Plano')).toBeInTheDocument()
-  expect(within(rows[1]).getByText('9 Oak St, Allen')).toBeInTheDocument()
+  const rows = screen.getAllByRole('listitem').map((row) => row.textContent)
+  expect(rows.sort()).toEqual(['Chain1 Elm St, Plano', 'Chain9 Oak St, Allen'])
 })
 
 test('a double tap spins once', () => {
@@ -75,19 +81,13 @@ test('the winner is announced only after the wheel stops, then revealed', async 
   expect(sent('reveal')).toHaveLength(1)
 })
 
-test('the button names the winning number once the wheel stops', async () => {
+test('the heading becomes the winner once the wheel stops', async () => {
   show(shops(3))
   fireEvent.click(spinButton())
   expect(spinButton()).toHaveTextContent('Spinning')
   await pass(4100)
-  expect(screen.getByRole('button', { name: `Number ${current.draw!.winnerIndex + 1}` })).toHaveAttribute('aria-disabled', 'true')
-})
-
-test('6 and 9 are underlined so they cannot be mixed up', () => {
-  const { container, unmount } = show(shops(12))
-  expect(container.querySelectorAll('[data-underline]')).toHaveLength(2)
-  unmount()
-  expect(show(shops(8)).container.querySelectorAll('[data-underline]')).toHaveLength(0)
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(current.draw!.winner.name)
+  expect(screen.queryByRole('button', { name: /^spin/i })).toBeNull()
 })
 
 test('skip reveals at once', () => {

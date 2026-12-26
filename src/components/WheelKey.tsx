@@ -2,34 +2,20 @@ import { sliceColors } from '../domain/draw'
 import { shortAddress } from '../domain/format'
 import type { Shop } from '../domain/types'
 
-type Props = {
-  shops: Shop[]
-  /** Whether each shop has a numbered slice, or is just on the shortlist. */
-  numbered: boolean
-  winnerId?: string
-}
+type Props = { shops: Shop[]; winnerId?: string }
 
-const CHIP = { rust: 'bg-rust text-white', gold: 'bg-gold', sage: 'bg-sage', cream: 'bg-cream' }
+const DOT = { rust: 'bg-rust', gold: 'bg-gold', sage: 'bg-sage', brown: 'bg-brown' }
 
-export function WheelKey({ shops, numbered, winnerId }: Props) {
+/** The full names and addresses behind the shortened names on the wheel. */
+export function WheelKey({ shops, winnerId }: Props) {
   const colors = sliceColors(shops.length)
   return (
-    <ol className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+    <ol className="grid gap-x-6 sm:grid-cols-2">
       {shops.map((shop, i) => (
-        <li
-          key={shop.id}
-          className={`flex items-center gap-3 rounded-md px-2 py-1.5 ${shop.id === winnerId ? 'bg-gold' : ''}`}
-        >
-          {numbered && (
-            <span
-              aria-hidden="true"
-              className={`grid size-9 shrink-0 place-items-center rounded-full border-2 border-brown font-sign text-lg font-bold ring-2 ring-cream ring-inset ${CHIP[colors[i]]}`}
-            >
-              {i + 1}
-            </span>
-          )}
-          <span className="min-w-0 leading-tight">
-            <span className="block font-bold break-words">{shop.name}</span>
+        <li key={shop.id} className={`-mx-3 flex gap-3 rounded-xl px-3 py-2 ${shop.id === winnerId ? 'bg-gold' : ''}`}>
+          <span aria-hidden="true" className={`mt-1 size-3.5 shrink-0 rounded-full ring-2 ring-cream ${DOT[colors[i]]}`} />
+          <span className="min-w-0 leading-snug">
+            <span className="block font-semibold break-words">{shop.name}</span>
             <span className="block text-sm break-words">{shortAddress(shop.address)}</span>
           </span>
         </li>

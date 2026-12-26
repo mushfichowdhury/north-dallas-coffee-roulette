@@ -15,7 +15,7 @@
 - Project root: the `north-dallas-coffee-roulette` repository; work on `main`. Node 22.
 - Majors: vite 8, react 19, tailwindcss and @tailwindcss/vite 4, vitest 5, typescript 7, @vitejs/plugin-react 6. Pin `@playwright/test` to exactly `1.63.0` (matches the installed browser; never run `playwright install`). Run Playwright with `--trace off`.
 - Colors: cream `#F2E7CB`, rust `#C54F2D`, gold `#EEBF43`, sage `#94B38A`, brown `#4A2A1A`, plus white for text on rust. No other hues.
-- Text on cream, gold and sage is brown. Small text on rust is white. Never brown text on rust, or gold/sage text on cream. Put a cream edge where brown meets rust.
+- Text on cream, gold and sage is brown; on brown it is cream; on rust it is white. Never brown text on rust, or gold/sage text on cream. Put a cream edge where brown meets rust.
 - Google content (names, scores, hours, addresses, photos) stays in memory. Never write it to localStorage, sessionStorage, a database, a file or logs. All API responses send `Cache-Control: no-store`.
 - Location travels in a POST body, never a URL. Never log it.
 - Secrets are server-only: `GOOGLE_PLACES_KEY`, `APP_PASSCODE`, `SESSION_SECRET`. Never prefix one with `VITE_`.
@@ -303,6 +303,8 @@ fetchShops(req: ShopsRequest, signal: AbortSignal): Promise<ShopsResponse>; fetc
 
 ### Task 7: Wheel screen, then your review
 
+> Revised after review: clean and modern look, shop names on the slices, pointer at 3 o'clock, wheel dealt before the spin. The spec has the current design and overrides the steps below.
+
 **Files:** Create `src/index.css` theme, `src/components/{Wheel,WheelKey,SampleBanner}.tsx`, `src/screens/SpinScreen.tsx`; modify `src/App.tsx`; test `src/screens/SpinScreen.test.tsx`
 
 **Interfaces:**
@@ -370,7 +372,7 @@ fetchShops(req: ShopsRequest, signal: AbortSignal): Promise<ShopsResponse>; fetc
   - "Spin again" keeps the shortlist and is hidden when one shop remains. "Not this one" dispatches `notThisOne`.
   - One photo request per winner. The photo links its author and source. A failed photo leaves the rest intact.
   - Focus moves to the winner's name on arrival.
-- [ ] **Step 2: Run** the test file. Expected: FAIL. **Step 3: Implement** on a brown background with the winner in gold. **Step 4: Run again.** Expected: PASS.
+- [ ] **Step 2: Run** the test file. Expected: FAIL. **Step 3: Implement** in the approved clean style, on a brown background with the winner in gold. **Step 4: Run again.** Expected: PASS.
 - [ ] **Step 5: Commit** `feat: add result screen`
 
 ### Task 11: Whole journey and accessibility

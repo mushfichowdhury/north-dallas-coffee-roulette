@@ -1,5 +1,4 @@
-import '@fontsource-variable/overpass'
-import '@fontsource-variable/sansita-swashed'
+import '@fontsource-variable/gabarito'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './App'

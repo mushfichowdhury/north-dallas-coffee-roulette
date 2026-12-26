@@ -9,8 +9,7 @@
   --color-brown: #4a2a1a;
   --color-white: #ffffff;
   --color-transparent: transparent;
-  --font-sign: 'Sansita Swashed Variable', cursive;
-  --font-sans: 'Overpass Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Gabarito Variable', 'Helvetica Neue', Arial, sans-serif;
 }
 
 @layer base {
@@ -18,12 +17,13 @@
     background: var(--color-cream);
     color: var(--color-brown);
     font-size: 106.25%;
+    line-height: 1.4;
   }
   h1,
   h2 {
-    font-family: var(--font-sign);
-    font-weight: 700;
-    line-height: 1.05;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
   button,
@@ -41,26 +41,20 @@
 }
 
 @layer components {
-  /* A painted plank: the main action on each screen. */
-  .plank {
+  /* The one main action on each screen. */
+  .main-button {
     min-height: 3.5rem;
-    padding: 0.55rem 2rem 0.45rem;
-    border: 3px solid var(--color-cream);
-    border-radius: 0.5rem;
-    outline: 3px solid var(--color-brown);
+    padding: 0.5rem 2rem;
+    border-radius: 999px;
     background: var(--color-rust);
     color: var(--color-white);
-    font-family: var(--font-sign);
-    font-size: 1.6rem;
+    font-size: 1.35rem;
     font-weight: 700;
-    line-height: 1.1;
   }
-  .plank:focus-visible {
-    outline-width: 6px;
-    outline-offset: 0;
-  }
-  .plank:active:not([aria-disabled='true']) {
-    transform: translateY(2px);
+  .main-button[aria-disabled='true'] {
+    background: var(--color-brown);
+    color: var(--color-cream);
+    cursor: default;
   }
   .text-button {
     min-height: 2.75rem;
