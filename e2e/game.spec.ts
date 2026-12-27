@@ -7,7 +7,7 @@ async function checkScreen(page: Page) {
   expect.soft(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`)).toEqual([])
   const { overflow, small } = await page.evaluate(() => ({
     overflow: document.documentElement.scrollWidth - innerWidth,
-    small: [...document.querySelectorAll<HTMLElement>('button, a')]
+    small: [...document.querySelectorAll<HTMLElement>('button, a, summary')]
       .filter((el) => el.offsetParent && (el.offsetHeight < 44 || el.offsetWidth < 44)).map((el) => el.textContent),
   }))
   expect.soft(overflow).toBeLessThanOrEqual(0)
@@ -26,6 +26,18 @@ for (const [width, height] of [[320, 640], [390, 844], [820, 1180], [1280, 800],
     const wheel = (await page.getByTestId('wheel').boundingBox())!
     expect(Math.abs(wheel.x + wheel.width / 2)).toBeLessThan(2)
     expect((await page.getByTestId('pointer').boundingBox())!.x + 20).toBeLessThan(width)
+    const title = page.getByRole('heading', { level: 1 })
+    if (width === 1280) {
+      expect((await title.boundingBox())!.x).toBeGreaterThan(wheel.x + wheel.width)
+      expect(parseFloat(await title.evaluate((el) => getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(64)
+    }
+    const summary = page.getByText('All 78 shops')
+    await expect(page.getByText('15012 Beltway Dr')).toBeHidden()
+    await summary.click()
+    await expect(page.getByText('15012 Beltway Dr')).toBeVisible()
+    await checkScreen(page)
+    await summary.click()
+    await page.evaluate(() => scrollTo(0, 0))
     const spin = page.getByRole('button', { name: 'Spin' })
     await expect(spin).toBeInViewport({ ratio: 1 })
     await spin.click()

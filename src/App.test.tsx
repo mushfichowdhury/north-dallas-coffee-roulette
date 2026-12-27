@@ -12,10 +12,12 @@ afterEach(() => vi.useRealTimers())
 const spin = () => fireEvent.click(screen.getByRole('button', { name: 'Spin' }))
 const wait = () => act(() => vi.advanceTimersByTimeAsync(2000))
 
-test('asks the question and lists every shop', () => {
+test('asks the question, and keeps every shop in a closed drop-down', () => {
   render(<App />)
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Where should I get coffee from today?')
-  expect(within(screen.getByRole('region', { name: `${SHOPS.length} local shops` })).getAllByRole('listitem')).toHaveLength(SHOPS.length)
+  const list = screen.getByText(`All ${SHOPS.length} shops`).closest('details')!
+  expect(list).not.toHaveAttribute('open')
+  expect(list.querySelectorAll('li')).toHaveLength(SHOPS.length)
 })
 
 test('ten spins in a row all say to make it at home', async () => {
@@ -23,6 +25,7 @@ test('ten spins in a row all say to make it at home', async () => {
   spin()
   for (let i = 0; i < 10; i++) {
     await wait()
+    expect(screen.getByText(`Spins ${String(i + 1).padStart(2, '0')}`)).toBeInTheDocument()
     const dialog = screen.getByRole('dialog')
     expect(within(dialog).getByRole('heading')).toHaveTextContent(/^Make it at home$/)
     fireEvent.click(within(dialog).getByRole('button', { name: 'Spin again' }))
