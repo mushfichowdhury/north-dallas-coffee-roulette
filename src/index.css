@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* Wheel beside the list: big screens, and phones turned sideways. */
+@custom-variant side (@media (width >= 64rem) or ((width >= 40rem) and (orientation: landscape)));
+
 @theme {
   --color-*: initial;
   --color-night: #141033;
@@ -37,6 +40,19 @@
     line-height: 1.35;
     color: var(--color-gold);
     text-shadow: 0.12em 0.12em 0 var(--color-pink), 0.24em 0.24em 0 var(--color-grape);
+  }
+  /* As big as fits: the height decides on phones, unless the screen is too narrow for the pointer. */
+  .dial {
+    --size: min(max(20rem, min(100dvh - 15rem, 74dvh)), 200vw - 6rem);
+    position: relative;
+    width: var(--size);
+    aspect-ratio: 1;
+    margin-left: calc(var(--size) / -2);
+  }
+  @variant side {
+    .dial {
+      --size: min(max(18rem, 94dvh), 84vw);
+    }
   }
   /* Notched corners, like a button drawn on a pixel grid. */
   .game-button {

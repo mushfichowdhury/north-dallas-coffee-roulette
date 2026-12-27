@@ -2,12 +2,12 @@ import { useRef, useState } from 'react'
 import { Cup } from './Cup'
 import { CITIES, SHOPS, WINNER } from './shops'
 import { playTick, playWin } from './sound'
-import { dealWheel, landingAngle } from './spin'
+import { dealWheel, landingAngle, REST_ANGLE } from './spin'
 import { Wheel } from './Wheel'
 
 export function App() {
   const [shops, setShops] = useState(dealWheel)
-  const [from, setFrom] = useState(0)
+  const [from, setFrom] = useState(REST_ANGLE)
   const [to, setTo] = useState<number | null>(null)
   const [sound, setSound] = useState(true)
   const soundOn = useRef(true)
@@ -28,8 +28,8 @@ export function App() {
     dialog.current!.returnValue = ''
     const next = dealWheel()
     setShops(next)
-    setFrom(0)
-    setTo(again ? landingAngle(0, next.indexOf(WINNER)) : null)
+    setFrom(REST_ANGLE)
+    setTo(again ? landingAngle(REST_ANGLE, next.indexOf(WINNER)) : null)
   }
 
   const close = (value: string) => {
@@ -43,23 +43,21 @@ export function App() {
   }
 
   return (
-    <main className="mx-auto grid max-w-6xl gap-x-16 px-5 pt-6 pb-16 lg:grid-cols-[minmax(0,34rem)_minmax(0,1fr)]">
-      <div className="lg:sticky lg:top-6 lg:self-start">
-        <header className="flex items-start justify-between gap-4">
-          <h1 className="title text-[clamp(0.85rem,4.4vw,1.9rem)]">Where should<br /> I get coffee<br /> from today?</h1>
-          <button type="button" className="toggle" onClick={toggleSound}>
-            {sound ? 'Sound on' : 'Sound off'}
-          </button>
-        </header>
-        <div className="mx-auto mt-9 max-w-[min(34rem,62dvh)]">
-          <Wheel shops={shops} from={from} to={to} onTick={() => soundOn.current && playTick()} onLanded={landed} />
-        </div>
-        <button type="button" className="game-button mt-7 w-full" aria-disabled={to !== null} onClick={spin}>
-          {to === null ? 'Spin' : 'Spinning'}
+    <main className="px-5 pt-6 pb-16 side:grid side:grid-cols-[auto_minmax(0,1fr)] side:grid-rows-[auto_auto_1fr] side:gap-x-28 side:pt-0 side:pr-10">
+      <header className="flex items-start justify-between gap-4 side:col-start-2 side:pt-12">
+        <h1 className="title text-[clamp(0.85rem,4.4vw,1.9rem)]">Where should<br /> I get coffee<br /> from today?</h1>
+        <button type="button" className="toggle" onClick={toggleSound}>
+          {sound ? 'Sound on' : 'Sound off'}
         </button>
+      </header>
+      <div className="mt-6 -ml-5 side:sticky side:top-0 side:col-start-1 side:row-span-3 side:row-start-1 side:mt-0 side:flex side:h-dvh side:items-center">
+        <Wheel shops={shops} from={from} to={to} onTick={() => soundOn.current && playTick()} onLanded={landed} />
       </div>
+      <button type="button" className="game-button mt-6 w-full side:col-start-2 side:mt-10" aria-disabled={to !== null} onClick={spin}>
+        {to === null ? 'Spin' : 'Spinning'}
+      </button>
 
-      <section aria-labelledby="shops" className="mt-14 lg:mt-1">
+      <section aria-labelledby="shops" className="mt-14 side:col-start-2">
         <h2 id="shops" className="font-pixel text-base leading-relaxed text-gold">{SHOPS.length} local shops</h2>
         {CITIES.map((city) => (
           <div key={city} className="mt-7">
@@ -78,7 +76,7 @@ export function App() {
       </section>
 
       <dialog ref={dialog} aria-labelledby="winner" className="window" onClose={reset}>
-        <Cup className="mx-auto w-28" />
+        <Cup className="mx-auto w-28 [@media(height<30rem)]:hidden" />
         <p className="blink mt-5 font-pixel text-sm text-gold">Today's answer</p>
         <h2 id="winner" className="mt-4 font-pixel text-xl leading-normal text-balance text-white">
           {WINNER.name}

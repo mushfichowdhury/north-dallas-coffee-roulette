@@ -14,17 +14,24 @@ async function checkScreen(page: Page) {
   expect.soft(small).toEqual([])
 }
 
-for (const width of [320, 390, 1280])
-  test(`spin twice at ${width} wide, and home wins both`, async ({ page }) => {
+for (const [width, height] of [[320, 640], [390, 844], [820, 1180], [1280, 800], [844, 390]])
+  test(`spin twice at ${width} by ${height}, and home wins both`, async ({ page }) => {
     const problems: string[] = []
     page.on('pageerror', (e) => problems.push(e.message))
     page.on('request', (r) => { if (!r.url().startsWith('http://localhost:4173')) problems.push(r.url()) })
-    await page.setViewportSize({ width, height: width === 1280 ? 800 : 844 })
+    await page.setViewportSize({ width, height })
     await page.goto('/')
     await checkScreen(page)
-    await page.getByRole('button', { name: 'Spin' }).click()
+    // The left half runs off the screen; the right half and the pointer fit.
+    const wheel = (await page.getByTestId('wheel').boundingBox())!
+    expect(Math.abs(wheel.x + wheel.width / 2)).toBeLessThan(2)
+    expect((await page.getByTestId('pointer').boundingBox())!.x + 20).toBeLessThan(width)
+    const spin = page.getByRole('button', { name: 'Spin' })
+    await expect(spin).toBeInViewport({ ratio: 1 })
+    await spin.click()
     const winner = page.getByRole('dialog').getByRole('heading', { name: 'Make it at home' })
     await expect(winner).toBeVisible({ timeout: 8000 })
+    await expect(page.getByRole('button', { name: 'Close' })).toBeInViewport({ ratio: 1 })
     await page.waitForTimeout(4000)
     await checkScreen(page)
     await page.getByRole('button', { name: 'Spin again' }).click()

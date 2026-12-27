@@ -5,7 +5,7 @@ import { SLICE_DEGREES, sliceAt } from './spin'
 export const SPIN_MS = 4600
 /** Few frames and big pixels, so it moves like an old console. */
 const FRAME_MS = 45
-const PIXELS = 116
+const PIXELS = 148
 
 type Rgb = [number, number, number]
 const NIGHT: Rgb = [20, 16, 51]
@@ -30,7 +30,7 @@ function drawFace(canvas: HTMLCanvasElement, angle: number) {
       let color = SLICE[Math.floor(turn / SLICE_DEGREES) % SLICE.length]
       if (distance > middle - 2) color = NIGHT
       else if (distance > middle - 5) color = Math.floor(turn / 7.5) % 2 ? RIM : SLICE[0]
-      else if (distance > middle - 6 || distance < 9) color = NIGHT
+      else if (distance > middle - 6 || distance < 11) color = NIGHT
       image.data.set([...color, 255], (y * PIXELS + x) * 4)
     }
   }
@@ -42,7 +42,7 @@ const nameSize = (name: string) => Math.min(19, 134 / (0.4 * name.length))
 
 type Props = { shops: Choice[]; from: number; to: number | null; onTick: () => void; onLanded: () => void }
 
-/** Rests at `from`; when `to` is set, spins there and reports back. */
+/** A dial with its center on the screen's left edge, so only the right half shows. Rests at `from`; when `to` is set, spins there and reports back. */
 export function Wheel({ shops, from, to, onTick, onLanded }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const names = useRef<SVGGElement>(null)
@@ -80,7 +80,7 @@ export function Wheel({ shops, from, to, onTick, onLanded }: Props) {
   }, [shops, from, to])
 
   return (
-    <div className="relative aspect-square w-full" aria-hidden="true">
+    <div data-testid="wheel" className="dial" aria-hidden="true">
       <canvas ref={canvas} width={PIXELS} height={PIXELS} className="absolute inset-0 size-full [image-rendering:pixelated]" />
       <svg viewBox="0 0 400 400" className="absolute inset-0 size-full">
         <g ref={names}>
@@ -95,9 +95,9 @@ export function Wheel({ shops, from, to, onTick, onLanded }: Props) {
           ))}
         </g>
       </svg>
-      <svg viewBox="0 0 9 8" shapeRendering="crispEdges" className="absolute -top-[4%] left-1/2 w-[11%] -translate-x-1/2">
-        <path d="M0 0h9v3h-1v2h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h-1z" className="fill-night" />
-        <path d="M1 1h7v2h-1v2h-1v1h-1v1h-1v-1h-1v-1h-1v-2h-1z" className="fill-white" />
+      <svg data-testid="pointer" viewBox="0 0 8 9" shapeRendering="crispEdges" className="absolute top-1/2 left-[calc(100%-1.1rem)] w-12 -translate-y-1/2">
+        <path d="M8 0v9h-3v-1h-2v-1h-1v-1h-1v-1h-1v-1h1v-1h1v-1h1v-1h2v-1z" className="fill-night" />
+        <path d="M7 1v7h-2v-1h-2v-1h-1v-1h-1v-1h1v-1h1v-1h2v-1z" className="fill-white" />
       </svg>
     </div>
   )

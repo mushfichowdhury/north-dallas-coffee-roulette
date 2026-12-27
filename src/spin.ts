@@ -18,11 +18,16 @@ function shuffle<T>(items: T[]): T[] {
 export const dealWheel = (): Choice[] =>
   shuffle([WINNER, ...shuffle(SHOPS).slice(0, SLICES - 1)])
 
-/** Slices run clockwise from the pointer at the top. Returns the slice under it. */
-export const sliceAt = (angle: number) => Math.floor((((-angle % 360) + 360) % 360) / SLICE_DEGREES)
+/** Slices run clockwise from the top. The pointer is at 3 o'clock, where a name reads level. */
+const POINTER = 90
 
-/** Where to stop so `index` is under the pointer, at a random spot clear of the slice's edges. */
+/** The first slice's name sits level at the pointer. */
+export const REST_ANGLE = POINTER - SLICE_DEGREES / 2
+
+export const sliceAt = (angle: number) => Math.floor(((((POINTER - angle) % 360) + 360) % 360) / SLICE_DEGREES)
+
+/** Where to stop so `index` is under the pointer, at a random spot near the slice's middle. */
 export function landingAngle(from: number, index: number): number {
-  const target = -(index + 0.12 + Math.random() * 0.76) * SLICE_DEGREES
+  const target = POINTER - (index + 0.3 + Math.random() * 0.4) * SLICE_DEGREES
   return from + 5 * 360 + ((((target - from) % 360) + 360) % 360)
 }
