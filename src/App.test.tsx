@@ -26,7 +26,7 @@ test('every spin says to make it at home, less patiently each time', async () =>
   const answers = ['Make it at home', 'Seriously, make it at home', 'Stop spinning. Get the hint. Make it at home']
   for (let i = 0; i < 6; i++) {
     await wait()
-    expect(screen.getByText(`Spins ${String(i + 1).padStart(2, '0')}`)).toBeInTheDocument()
+    expect(screen.queryByText(/^Spins/)).toBeNull()
     const dialog = screen.getByRole('dialog')
     expect(within(dialog).getByRole('heading')).toHaveTextContent(new RegExp(`^${answers[Math.min(i, 2)]}$`))
     fireEvent.click(within(dialog).getByRole('button', { name: 'Spin again' }))

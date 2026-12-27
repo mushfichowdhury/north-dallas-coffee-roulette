@@ -47,7 +47,6 @@ export function App() {
   return (
     <main className="px-5 pt-4 pb-16 side:grid side:grid-cols-[auto_minmax(0,1fr)] side:grid-rows-[repeat(4,auto)_1fr] side:gap-x-24 side:pt-0 side:pr-10">
       <div className="hud side:col-start-2 side:pt-6">
-        <p>Spins {String(spins).padStart(2, '0')}</p>
         <button type="button" className="min-h-11" onClick={toggleSound}>{sound ? 'Sound on' : 'Sound off'}</button>
       </div>
       <header className="@container mt-3 side:col-start-2 side:mt-6">
