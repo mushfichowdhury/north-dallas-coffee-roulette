@@ -38,10 +38,16 @@ export type Filters = {
   open: 'any' | 'now' | 'hour'
   maxMiles: 1 | 3 | 5 | 10 | null
   amenities: Amenity[]
+  noChains: boolean
   confirmedOnly: boolean
 }
 
-export type Context = { now: Date; here: LatLng | null }
+export type Context = {
+  now: Date
+  here: LatLng | null
+  /** IDs from `findChains`. */
+  chains?: Set<string>
+}
 export type FilterKey = Exclude<keyof Filters, 'confirmedOnly'>
 export type Sort = 'rating' | 'reviews' | 'distance'
 

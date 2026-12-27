@@ -4,6 +4,7 @@ import { useNow } from '../app/useNow'
 import { Choice, FilterSheet } from '../components/FilterSheet'
 import { GoogleCredit } from '../components/GoogleCredit'
 import { ShopRow } from '../components/ShopRow'
+import { findChains } from '../domain/chains'
 import { filterShops, mostRestrictive, NO_FILTERS, sortShops } from '../domain/filters'
 import { listOf, shopCount } from '../domain/format'
 import { cityName } from '../domain/labels'
@@ -12,18 +13,20 @@ import type { FilterKey, Filters, Sort } from '../domain/types'
 type Props = { state: State; dispatch: Dispatch<Action> }
 
 const FILTER_NAMES: Record<FilterKey, string> = {
-  minRating: 'rating', minReviews: 'reviews', prices: 'price', open: 'open hours', maxMiles: 'distance', amenities: '"good to have"',
+  minRating: 'rating', minReviews: 'reviews', prices: 'price', open: 'open hours', maxMiles: 'distance', amenities: '"good to have"', noChains: '"no chains"',
 }
 const placeName = (key: SearchKey) => (key === 'near' ? 'the area near you' : cityName(key))
 
 const countActive = (f: Filters) =>
   [f.minRating, f.minReviews, f.maxMiles, f.open !== 'any' || null].filter((x) => x !== null).length
-  + f.prices.length + f.amenities.length + Number(f.confirmedOnly)
+  + f.prices.length + f.amenities.length + Number(f.noChains) + Number(f.confirmedOnly)
 
 export function FilterScreen({ state, dispatch }: Props) {
   const { filters, here, shops, removed, loading, failed, place } = state
   const now = useNow()
-  const context = useMemo(() => ({ now, here }), [now, here])
+  // Counted over every loaded shop, so removing one branch can't make the rest look local.
+  const chains = useMemo(() => findChains(shops), [shops])
+  const context = useMemo(() => ({ now, here, chains }), [now, here, chains])
   const heading = useRef<HTMLHeadingElement>(null)
   const list = useRef<HTMLUListElement>(null)
   const sheet = useRef<HTMLDialogElement>(null)
@@ -108,6 +111,7 @@ export function FilterScreen({ state, dispatch }: Props) {
           <div className="mt-5 flex flex-wrap gap-2">
             <Choice type="checkbox" name="quick-open" checked={filters.open === 'now'} onPick={() => setFilters({ ...filters, open: filters.open === 'now' ? 'any' : 'now' })}>Open now</Choice>
             <Choice type="checkbox" name="quick-rating" checked={filters.minRating === 4.5} onPick={() => setFilters({ ...filters, minRating: filters.minRating === 4.5 ? null : 4.5 })}>4.5+</Choice>
+            <Choice type="checkbox" name="quick-chains" checked={filters.noChains} onPick={() => setFilters({ ...filters, noChains: !filters.noChains })}>No chains</Choice>
             <button type="button" className="choice font-bold" onClick={() => sheet.current?.showModal()}>All filters{active > 0 && ` (${active})`}</button>
           </div>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4">

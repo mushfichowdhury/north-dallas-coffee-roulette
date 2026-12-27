@@ -71,6 +71,8 @@ leaves people who are already in signed in for up to 30 days.
 - If no winner has a photo, check your key: Google's free demo key leaves photos out.
 - Google's terms don't allow saving names, scores or hours. They stay in the page's memory
   and are gone on reload.
+- Google doesn't label chains. "No chains" uses the list in `src/domain/chains.ts`, plus
+  any name found at 4 or more loaded shops. Add names there if one slips through.
 - Google has no wifi information, so there is no wifi filter.
 
 The design is in `docs/superpowers/specs`, and the build plan is in `docs/superpowers/plans`.

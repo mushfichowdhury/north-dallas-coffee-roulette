@@ -83,12 +83,15 @@ refused, or nothing listed is nearby, it says so and points to the city list.
 | Price | $ to $$$$, several allowed |
 | Open | Any, open now, open for at least another hour |
 | Distance | 1, 3, 5 or 10 miles; only after sharing location |
+| Chains | Show all, no chains |
 | Good to have | Outdoor seating, dogs, groups, parking, restroom, live music, breakfast, dine-in |
 
 - Filters combine with AND; several prices combine with OR.
 - Changing filters never makes another Google request.
 - **Unknown details:** a shop Google marks "no" is hidden. A shop with no answer
   stays and shows "?". A "Confirmed only" switch hides those too.
+- **No chains** hides names on a built-in list, plus any name at 4 or more loaded shops,
+  because Google doesn't label chains.
 - Permanently or temporarily closed shops never appear.
 - The x removes a shop for this session; "Restore" brings it back.
 - Sort by rating (default), review count or distance. Order never affects odds.

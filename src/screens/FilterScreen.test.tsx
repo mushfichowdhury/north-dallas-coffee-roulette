@@ -33,6 +33,7 @@ test('offers every filter choice; distance waits for a location', () => {
   const sheet = openSheet()
   const choices = (group: string) =>
     [...sheet.getByRole('group', { name: group }).querySelectorAll('label')].map((l) => l.textContent)
+  expect(choices('Chains')).toEqual(['Show all', 'No chains'])
   expect(choices('Rating')).toEqual(['Any', '4.0+', '4.3+', '4.5+', '4.7+'])
   expect(choices('Reviews')).toEqual(['Any', '50+', '200+', '500+'])
   expect(choices('Price')).toEqual(['$', '$$', '$$$', '$$$$'])
@@ -169,4 +170,20 @@ test('credits Google for live results only', () => {
   unmount()
   show([makeShop()], { sample: true })
   expect(screen.queryByText('Google Maps')).toBeNull()
+})
+
+test('no chains hides them, and removing one branch does not bring the others back', () => {
+  const branches = ['a', 'b', 'c', 'd'].map((id) => makeShop({ id, name: 'Bean Barn' }))
+  show([...branches, makeShop({ id: 'dunkin', name: "Dunkin'" }), makeShop({ id: 'local', name: 'Blue Cup' })])
+  fireEvent.click(screen.getAllByRole('button', { name: /^Remove Bean Barn/ })[0])
+  fireEvent.click(document.querySelector('[name=quick-chains]')!)
+  expect(rows()).toHaveLength(1)
+  expect(rows()[0]).toHaveTextContent('Blue Cup')
+  expect(button('All filters (1)')).toBeInTheDocument()
+})
+
+test('when every match is a chain it offers to show chains again', () => {
+  show([makeShop({ name: "Dunkin'" })], { filters: { ...initialState.filters, noChains: true } })
+  fireEvent.click(button('Remove the "no chains" filter'))
+  expect(rows()).toHaveLength(1)
 })

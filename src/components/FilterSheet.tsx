@@ -58,6 +58,10 @@ export function FilterSheet({ ref, filters, count, here, onChange, onLocated }: 
             <Choice key={value} name="open" checked={filters.open === value} onPick={() => set({ open: value })}>{label}</Choice>
           ))}
         </Group>
+        <Group title="Chains">
+          <Choice name="chains" checked={!filters.noChains} onPick={() => set({ noChains: false })}>Show all</Choice>
+          <Choice name="chains" checked={filters.noChains} onPick={() => set({ noChains: true })}>No chains</Choice>
+        </Group>
         <Group title="Rating">
           {RATINGS.map((r) => (
             <Choice key={r} name="rating" checked={filters.minRating === r} onPick={() => set({ minRating: r })}>{r === null ? 'Any' : `${r.toFixed(1)}+`}</Choice>
