@@ -5,9 +5,6 @@ import { playTick, playWin } from './sound'
 import { dealWheel, landingAngle } from './spin'
 import { Wheel } from './Wheel'
 
-const address = `${WINNER.street}, ${WINNER.city}`
-const mapLink = `https://www.openstreetmap.org/search?query=${encodeURIComponent(`${WINNER.street.replace(/ #.*/, '')}, ${WINNER.city}, TX`)}`
-
 export function App() {
   const [shops, setShops] = useState(dealWheel)
   const [from, setFrom] = useState(0)
@@ -49,7 +46,7 @@ export function App() {
     <main className="mx-auto grid max-w-6xl gap-x-16 px-5 pt-6 pb-16 lg:grid-cols-[minmax(0,34rem)_minmax(0,1fr)]">
       <div className="lg:sticky lg:top-6 lg:self-start">
         <header className="flex items-start justify-between gap-4">
-          <h1 className="title text-[clamp(1.4rem,7.2vw,2.5rem)]">Coffee<br />Roulette</h1>
+          <h1 className="title text-[clamp(0.85rem,4.4vw,1.9rem)]">Where should<br /> I get coffee<br /> from today?</h1>
           <button type="button" className="toggle" onClick={toggleSound}>
             {sound ? 'Sound on' : 'Sound off'}
           </button>
@@ -82,16 +79,12 @@ export function App() {
 
       <dialog ref={dialog} aria-labelledby="winner" className="window" onClose={reset}>
         <Cup className="mx-auto w-28" />
-        <p className="blink mt-5 font-pixel text-sm text-gold">You got</p>
-        <h2 id="winner" className="mt-4 font-pixel text-xl leading-normal text-white">
-          {WINNER.name.split(' ').map((word) => <span key={word}><span className="whitespace-nowrap">{word}</span> </span>)}
+        <p className="blink mt-5 font-pixel text-sm text-gold">Today's answer</p>
+        <h2 id="winner" className="mt-4 font-pixel text-xl leading-normal text-balance text-white">
+          {WINNER.name}
         </h2>
-        <p className="mt-3">{address}</p>
         <button type="button" className="game-button mt-6 w-full" onClick={() => close('again')}>Spin again</button>
-        <div className="mt-3 flex justify-between">
-          <a className="plain-link" href={mapLink} target="_blank" rel="noreferrer">See map</a>
-          <button type="button" className="plain-link" onClick={() => close('')}>Close</button>
-        </div>
+        <button type="button" className="plain-link mt-3 justify-center" onClick={() => close('')}>Close</button>
       </dialog>
     </main>
   )

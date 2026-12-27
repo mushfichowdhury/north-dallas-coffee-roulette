@@ -15,7 +15,7 @@ async function checkScreen(page: Page) {
 }
 
 for (const width of [320, 390, 1280])
-  test(`spin twice at ${width} wide, and Trung Nguyên wins both`, async ({ page }) => {
+  test(`spin twice at ${width} wide, and home wins both`, async ({ page }) => {
     const problems: string[] = []
     page.on('pageerror', (e) => problems.push(e.message))
     page.on('request', (r) => { if (!r.url().startsWith('http://localhost:4173')) problems.push(r.url()) })
@@ -23,7 +23,7 @@ for (const width of [320, 390, 1280])
     await page.goto('/')
     await checkScreen(page)
     await page.getByRole('button', { name: 'Spin' }).click()
-    const winner = page.getByRole('dialog').getByRole('heading', { name: 'Trung Nguyên E-Coffee' })
+    const winner = page.getByRole('dialog').getByRole('heading', { name: 'Make it at home' })
     await expect(winner).toBeVisible({ timeout: 8000 })
     await page.waitForTimeout(4000)
     await checkScreen(page)

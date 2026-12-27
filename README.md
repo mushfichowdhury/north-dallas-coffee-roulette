@@ -1,7 +1,7 @@
-# Coffee Roulette
+# Where should I get coffee from today?
 
 A retro arcade wheel for picking a coffee shop north of Dallas. It has 78 local shops on the
-list, and it always lands on Trung Nguyên E-Coffee.
+list, and it always lands on "Make it at home".
 
 ## Run it
 

@@ -12,19 +12,19 @@ afterEach(() => vi.useRealTimers())
 const spin = () => fireEvent.click(screen.getByRole('button', { name: 'Spin' }))
 const wait = () => act(() => vi.advanceTimersByTimeAsync(2000))
 
-test('lists every shop', () => {
+test('asks the question and lists every shop', () => {
   render(<App />)
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Where should I get coffee from today?')
   expect(within(screen.getByRole('region', { name: `${SHOPS.length} local shops` })).getAllByRole('listitem')).toHaveLength(SHOPS.length)
 })
 
-test('ten spins in a row all pick Trung Nguyên', async () => {
+test('ten spins in a row all say to make it at home', async () => {
   render(<App />)
   spin()
   for (let i = 0; i < 10; i++) {
     await wait()
     const dialog = screen.getByRole('dialog')
-    expect(within(dialog).getByRole('heading')).toHaveTextContent(/^Trung Nguyên E-Coffee$/)
-    expect(dialog).toHaveTextContent('2225 Old Denton Rd #220, Carrollton')
+    expect(within(dialog).getByRole('heading')).toHaveTextContent(/^Make it at home$/)
     fireEvent.click(within(dialog).getByRole('button', { name: 'Spin again' }))
     expect(screen.queryByRole('dialog')).toBeNull()
   }

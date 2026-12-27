@@ -1,3 +1,5 @@
+/** Anything that can go on the wheel. */
+export type Choice = { name: string; city?: string }
 export type Shop = { name: string; city: string; street: string }
 
 /** Local shops from published city guides, checked December 2026. Edit this list to add or remove one. */
@@ -112,4 +114,4 @@ export const SHOPS: Shop[] = Object.entries(LIST).flatMap(([city, shops]) =>
 export const CITIES = Object.keys(LIST)
 
 /** The wheel always lands here. */
-export const WINNER = SHOPS.find((s) => s.name === 'Trung Nguyên E-Coffee')!
+export const WINNER: Choice = { name: 'Make it at home' }

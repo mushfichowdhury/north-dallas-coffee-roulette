@@ -1,4 +1,4 @@
-import { SHOPS, WINNER, type Shop } from './shops'
+import { SHOPS, WINNER, type Choice } from './shops'
 
 export const SLICES = 12
 export const SLICE_DEGREES = 360 / SLICES
@@ -15,8 +15,8 @@ function shuffle<T>(items: T[]): T[] {
 }
 
 /** The winner plus 11 random shops, in random order. */
-export const dealWheel = (): Shop[] =>
-  shuffle([WINNER, ...shuffle(SHOPS.filter((s) => s !== WINNER)).slice(0, SLICES - 1)])
+export const dealWheel = (): Choice[] =>
+  shuffle([WINNER, ...shuffle(SHOPS).slice(0, SLICES - 1)])
 
 /** Slices run clockwise from the pointer at the top. Returns the slice under it. */
 export const sliceAt = (angle: number) => Math.floor((((-angle % 360) + 360) % 360) / SLICE_DEGREES)

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import type { Shop } from './shops'
+import type { Choice } from './shops'
 import { SLICE_DEGREES, sliceAt } from './spin'
 
 export const SPIN_MS = 4600
@@ -40,7 +40,7 @@ function drawFace(canvas: HTMLCanvasElement, angle: number) {
 /** Fits a name between the rim and the center; each VT323 letter is 0.4 of the font size wide. */
 const nameSize = (name: string) => Math.min(19, 134 / (0.4 * name.length))
 
-type Props = { shops: Shop[]; from: number; to: number | null; onTick: () => void; onLanded: () => void }
+type Props = { shops: Choice[]; from: number; to: number | null; onTick: () => void; onLanded: () => void }
 
 /** Rests at `from`; when `to` is set, spins there and reports back. */
 export function Wheel({ shops, from, to, onTick, onLanded }: Props) {
@@ -86,7 +86,7 @@ export function Wheel({ shops, from, to, onTick, onLanded }: Props) {
         <g ref={names}>
           {shops.map((shop, i) => (
             <text
-              key={shop.name + shop.city}
+              key={`${shop.name}, ${shop.city}`}
               transform={`rotate(${(i + 0.5) * SLICE_DEGREES - 90} 200 200)`}
               x="374" y="206" textAnchor="end" fontSize={nameSize(shop.name)} fill={INK[i % INK.length]}
             >
