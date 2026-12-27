@@ -1,7 +1,7 @@
 {
   "name": "north-dallas-coffee-roulette",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -12,12 +12,11 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "e2e": "playwright test",
-    "check-cities": "tsx --env-file-if-exists=.env.local scripts/check-cities.ts"
+    "e2e": "playwright test"
   },
   "dependencies": {
-    "@fontsource/barlow": "^6.0.0",
-    "@fontsource/barlow-condensed": "^6.0.0",
+    "@fontsource/press-start-2p": "^6.0.0",
+    "@fontsource/vt323": "^6.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -35,7 +34,6 @@
     "jsdom": "^31.3.0",
     "playwright-core": "1.63.0",
     "tailwindcss": "^4.3.5",
-    "tsx": "^4.23.16",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"

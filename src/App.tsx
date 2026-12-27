@@ -1,88 +1,98 @@
-import { useCallback, useEffect, useReducer, useState } from 'react'
-import { ApiFailure, getSession } from './app/client'
-import { initialState, reduce } from './app/state'
-import { useBackButton } from './app/useBackButton'
-import { useShops } from './app/useShops'
-import { Heading } from './components/Heading'
-import { SampleBanner } from './components/SampleBanner'
-import type { ApiErrorCode } from './domain/types'
-import { CitiesScreen } from './screens/CitiesScreen'
-import { FilterScreen } from './screens/FilterScreen'
-import { PasscodeScreen } from './screens/PasscodeScreen'
-import { PrivacyScreen } from './screens/PrivacyScreen'
-import { ResultScreen } from './screens/ResultScreen'
-import { SpinScreen } from './screens/SpinScreen'
+import { useRef, useState } from 'react'
+import { Cup } from './Cup'
+import { CITIES, SHOPS, WINNER } from './shops'
+import { playTick, playWin } from './sound'
+import { dealWheel, landingAngle } from './spin'
+import { Wheel } from './Wheel'
 
-function useHash() {
-  const [hash, setHash] = useState(location.hash)
-  useEffect(() => {
-    const update = () => setHash(location.hash)
-    window.addEventListener('hashchange', update)
-    return () => window.removeEventListener('hashchange', update)
-  }, [])
-  return hash
-}
-
-function StartProblem({ code, retry }: { code: ApiErrorCode; retry: () => void }) {
-  return (
-    <main className="mx-auto w-full max-w-xl grow px-5 pt-[12dvh]">
-      <Heading className="text-[clamp(3.25rem,17.5vw,6rem)]">Not open yet</Heading>
-      {code === 'not_configured' ? (
-        <p className="mt-4 text-lg">The site's passcode isn't set up. Whoever runs it needs to add APP_PASSCODE and SESSION_SECRET.</p>
-      ) : (
-        <>
-          <p className="mt-4 text-lg">Couldn't reach the site. Check your connection.</p>
-          <button type="button" className="main-button mt-5 w-full" onClick={retry}>Try again</button>
-        </>
-      )}
-    </main>
-  )
-}
+const address = `${WINNER.street}, ${WINNER.city}`
+const mapLink = `https://www.openstreetmap.org/search?query=${encodeURIComponent(`${WINNER.street.replace(/ #.*/, '')}, ${WINNER.city}, TX`)}`
 
 export function App() {
-  const [state, dispatch] = useReducer(reduce, initialState)
-  const [problem, setProblem] = useState<ApiErrorCode | null>(null)
-  const privacy = useHash() === '#privacy'
-  useShops(state, dispatch)
-  useBackButton(state, dispatch)
+  const [shops, setShops] = useState(dealWheel)
+  const [from, setFrom] = useState(0)
+  const [to, setTo] = useState<number | null>(null)
+  const [sound, setSound] = useState(true)
+  const soundOn = useRef(true)
+  const dialog = useRef<HTMLDialogElement>(null)
 
-  const start = useCallback(async () => {
-    setProblem(null)
-    try {
-      const { authed, sample } = await getSession()
-      dispatch(authed ? { type: 'signedIn', sample } : { type: 'sessionExpired' })
-    } catch (e) {
-      setProblem(e instanceof ApiFailure ? e.code : 'google_failed')
-    }
-  }, [])
-  useEffect(() => void start(), [start])
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [state.screen, privacy])
-
-  const screen = () => {
-    if (privacy) return <PrivacyScreen />
-    if (problem) return <StartProblem code={problem} retry={start} />
-    switch (state.screen) {
-      case 'passcode': return <PasscodeScreen dispatch={dispatch} />
-      case 'cities': return <CitiesScreen state={state} dispatch={dispatch} />
-      case 'filter': return <FilterScreen state={state} dispatch={dispatch} />
-      case 'spin': return <SpinScreen state={state} dispatch={dispatch} />
-      case 'result': return <ResultScreen key={state.draw?.winner.id} state={state} dispatch={dispatch} />
-      default: return <main className="grow" />
-    }
+  const spin = () => {
+    if (to === null) setTo(landingAngle(from, shops.indexOf(WINNER)))
   }
 
-  const onBrown = state.screen === 'result' && !privacy && !problem
+  const landed = () => {
+    if (soundOn.current) playWin()
+    dialog.current!.showModal()
+  }
+
+  /** Runs however the winner window closes, including the Escape key. */
+  const reset = () => {
+    const again = dialog.current!.returnValue === 'again'
+    dialog.current!.returnValue = ''
+    const next = dealWheel()
+    setShops(next)
+    setFrom(0)
+    setTo(again ? landingAngle(0, next.indexOf(WINNER)) : null)
+  }
+
+  const close = (value: string) => {
+    dialog.current!.returnValue = value
+    dialog.current!.close()
+  }
+
+  const toggleSound = () => {
+    soundOn.current = !sound
+    setSound(!sound)
+  }
+
   return (
-    <div className={`flex min-h-dvh flex-col ${onBrown ? 'on-brown' : ''}`}>
-      {state.sample && <SampleBanner />}
-      {screen()}
-      {!privacy && (
-        <footer className="px-5 py-3 text-sm lg:px-10">
-          <a href="#privacy" className="inline-flex min-h-11 items-center underline underline-offset-4">Privacy and terms</a>
-        </footer>
-      )}
-    </div>
+    <main className="mx-auto grid max-w-6xl gap-x-16 px-5 pt-6 pb-16 lg:grid-cols-[minmax(0,34rem)_minmax(0,1fr)]">
+      <div className="lg:sticky lg:top-6 lg:self-start">
+        <header className="flex items-start justify-between gap-4">
+          <h1 className="title text-[clamp(1.4rem,7.2vw,2.5rem)]">Coffee<br />Roulette</h1>
+          <button type="button" className="toggle" onClick={toggleSound}>
+            {sound ? 'Sound on' : 'Sound off'}
+          </button>
+        </header>
+        <div className="mx-auto mt-9 max-w-[min(34rem,62dvh)]">
+          <Wheel shops={shops} from={from} to={to} onTick={() => soundOn.current && playTick()} onLanded={landed} />
+        </div>
+        <button type="button" className="game-button mt-7 w-full" aria-disabled={to !== null} onClick={spin}>
+          {to === null ? 'Spin' : 'Spinning'}
+        </button>
+      </div>
+
+      <section aria-labelledby="shops" className="mt-14 lg:mt-1">
+        <h2 id="shops" className="font-pixel text-base leading-relaxed text-gold">{SHOPS.length} local shops</h2>
+        {CITIES.map((city) => (
+          <div key={city} className="mt-7">
+            <h3 className="font-pixel text-xs text-mint">{city}</h3>
+            <ul className="mt-2">
+              {SHOPS.filter((s) => s.city === city).map((s) => (
+                <li key={s.name} className="flex flex-wrap items-baseline justify-between gap-x-4 border-b-2 border-dotted border-grape py-1.5">
+                  <span>{s.name}</span>
+                  <span className="text-lg text-lilac">{s.street}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <p className="mt-8 text-lg text-lilac">From local coffee guides, checked December 2026. Look up hours before you go.</p>
+      </section>
+
+      <dialog ref={dialog} aria-labelledby="winner" className="window" onClose={reset}>
+        <Cup className="mx-auto w-28" />
+        <p className="blink mt-5 font-pixel text-sm text-gold">You got</p>
+        <h2 id="winner" className="mt-4 font-pixel text-xl leading-normal text-white">
+          {WINNER.name.split(' ').map((word) => <span key={word}><span className="whitespace-nowrap">{word}</span> </span>)}
+        </h2>
+        <p className="mt-3">{address}</p>
+        <button type="button" className="game-button mt-6 w-full" onClick={() => close('again')}>Spin again</button>
+        <div className="mt-3 flex justify-between">
+          <a className="plain-link" href={mapLink} target="_blank" rel="noreferrer">See map</a>
+          <button type="button" className="plain-link" onClick={() => close('')}>Close</button>
+        </div>
+      </dialog>
+    </main>
   )
 }

@@ -1,42 +1,47 @@
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { App } from './App'
+import { setReducedMotion } from './setup'
+import { SHOPS } from './shops'
 
-const answer = (status: number, body: unknown) => vi.stubGlobal('fetch', vi.fn(async () => Response.json(body, { status })))
-afterEach(() => { vi.unstubAllGlobals(); location.hash = '' })
+beforeEach(() => {
+  vi.useFakeTimers()
+  setReducedMotion(true)
+})
+afterEach(() => vi.useRealTimers())
 
-test('a new visitor sees the passcode screen', async () => {
-  answer(200, { authed: false, sample: false })
+const spin = () => fireEvent.click(screen.getByRole('button', { name: 'Spin' }))
+const wait = () => act(() => vi.advanceTimersByTimeAsync(2000))
+
+test('lists every shop', () => {
   render(<App />)
-  expect(await screen.findByLabelText('Passcode')).toBeInTheDocument()
-  expect(screen.queryByText(/Sample data/)).toBeNull()
+  expect(within(screen.getByRole('region', { name: `${SHOPS.length} local shops` })).getAllByRole('listitem')).toHaveLength(SHOPS.length)
 })
 
-test('a returning visitor goes straight to the cities, with sample data labeled', async () => {
-  answer(200, { authed: true, sample: true })
+test('ten spins in a row all pick Trung Nguyên', async () => {
   render(<App />)
-  expect(await screen.findByRole('button', { name: 'Find coffee' })).toBeInTheDocument()
-  expect(screen.getByText('Sample data. These shops are made up.')).toBeInTheDocument()
+  spin()
+  for (let i = 0; i < 10; i++) {
+    await wait()
+    const dialog = screen.getByRole('dialog')
+    expect(within(dialog).getByRole('heading')).toHaveTextContent(/^Trung Nguyên E-Coffee$/)
+    expect(dialog).toHaveTextContent('2225 Old Denton Rd #220, Carrollton')
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Spin again' }))
+    expect(screen.queryByRole('dialog')).toBeNull()
+  }
 })
 
-test('a missing setting is explained; other failures offer a retry', async () => {
-  answer(500, { error: 'not_configured' })
-  const { unmount } = render(<App />)
-  expect(await screen.findByText(/passcode isn't set up/i)).toBeInTheDocument()
-  unmount()
-  answer(502, { error: 'google_failed' })
+test('a second tap while spinning does nothing, and closing the winner lets you spin again', async () => {
   render(<App />)
-  const retry = await screen.findByRole('button', { name: 'Try again' })
-  answer(200, { authed: true, sample: false })
-  fireEvent.click(retry)
-  expect(await screen.findByRole('button', { name: 'Find coffee' })).toBeInTheDocument()
+  spin()
+  expect(screen.getByRole('button', { name: 'Spinning' })).toHaveAttribute('aria-disabled', 'true')
+  fireEvent.click(screen.getByRole('button', { name: 'Spinning' }))
+  await wait()
+  fireEvent.click(screen.getByRole('button', { name: 'Close' }))
+  expect(screen.getByRole('button', { name: 'Spin' })).toBeInTheDocument()
 })
 
-test('the privacy page opens without a passcode', async () => {
-  answer(200, { authed: false, sample: false })
+test('sound can be turned off', () => {
   render(<App />)
-  await screen.findByLabelText('Passcode')
-  act(() => { location.hash = '#privacy'; window.dispatchEvent(new HashChangeEvent('hashchange')) })
-  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Privacy and terms')
-  expect(screen.getByRole('link', { name: /Google Maps.*terms/i })).toHaveAttribute('href', 'https://maps.google.com/help/terms_maps/')
-  expect(screen.getByRole('link', { name: /Google's privacy policy/i })).toHaveAttribute('href', 'https://policies.google.com/privacy')
+  fireEvent.click(screen.getByRole('button', { name: 'Sound on' }))
+  expect(screen.getByRole('button', { name: 'Sound off' })).toBeInTheDocument()
 })
