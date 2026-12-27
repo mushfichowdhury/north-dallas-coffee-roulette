@@ -47,7 +47,7 @@ Checked in December 2026. Each has 1,000 free requests a month.
 
 | | After the free 1,000 | Used by |
 |---|---|---|
-| Text search | $40 per 1,000 | One city: up to 3 or 12 requests. All 13: up to 75 |
+| Text search | $40 per 1,000 | One city: up to 3, 6 or 12 requests. All 13: up to 87 |
 | Photo | $7 per 1,000 | One per winner |
 
 At 100 searches a day, the most you could pay for searches is about $80 a month. A limit of
@@ -64,9 +64,11 @@ leaves people who are already in signed in for up to 30 days.
 
 ## Good to know
 
-- Google returns at most 60 shops per search, so big cities are split into 4 searches. If
-  one still hits 60, the page says a few may be missing. Set `grid: 2` for that city in
-  `src/domain/cities.ts`.
+- Google returns at most 60 shops per search, and pads them with other places, so
+  bigger cities are searched in 2 or 4 parts. When a search still hits 60, the page says a
+  few may be missing. To search a city in more parts, change its last number in
+  `src/domain/cities.ts`. Each part adds up to 3 requests.
+- If no winner has a photo, check your key: Google's free demo key leaves photos out.
 - Google's terms don't allow saving names, scores or hours. They stay in the page's memory
   and are gone on reload.
 - Google has no wifi information, so there is no wifi filter.

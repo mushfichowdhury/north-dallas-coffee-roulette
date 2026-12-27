@@ -195,12 +195,14 @@ Listed price for the fields we need: 1,000 free requests a month, then $40 per 1
 
 | Search | Most requests | Free searches a month |
 |---|---|---|
-| Smaller city (1 rectangle) | 3 | about 330 |
-| Large city (4 rectangles) | 12 | about 80 |
-| All 13 cities | 75 | about 13 |
+| Smaller city (1 part) | 3 | about 330 |
+| Medium city (2 parts): Allen, Carrollton, Flower Mound, Lewisville | 6 | about 165 |
+| Large city (4 parts): Frisco, McKinney, Plano, Richardson | 12 | about 80 |
+| All 13 cities | 87 | about 11 |
 
-These are planning estimates: they assume 4 large cities (Plano, Frisco, McKinney,
-Richardson) split into 4 rectangles each. Real counts come from tuning with your key.
+Checked live on 2026-12-27: about 600 shops across the 13 cities. Google pads results
+with other places, so even small cities reach 60. Splitting Carrollton in two found 60
+shops instead of 39.
 
 - Photo requests are billed separately: 1,000 free a month, then $7 per 1,000 (checked
   2026-12-27). Only the winner's photo is fetched.

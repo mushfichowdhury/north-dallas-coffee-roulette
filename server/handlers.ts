@@ -55,7 +55,7 @@ function planSearch(body: Record<string, unknown>): Search | null {
   if (!isLatLng(near)) return null
   const area = rectAround(near, NEAR_MILES)
   return {
-    rects: CITIES.some((c) => overlaps(c.rect, area)) ? splitRect(area, 2) : [],
+    rects: CITIES.some((c) => overlaps(c.rect, area)) ? splitRect(area, 2, 2) : [],
     keep: (s) => milesBetween(near, s.location) <= NEAR_MILES,
   }
 }

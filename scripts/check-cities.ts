@@ -1,4 +1,4 @@
-// Usage: npm run check-cities -- plano frisco     (or "all": up to 75 Google requests)
+// Usage: npm run check-cities -- plano frisco     (or "all": up to 87 Google requests)
 import { checkCity } from '../server/cityCheck.js'
 import { CITIES } from '../src/domain/cities.js'
 

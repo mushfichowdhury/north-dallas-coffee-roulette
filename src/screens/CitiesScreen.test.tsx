@@ -33,7 +33,7 @@ test('all cities asks first because it uses up free searches', () => {
   show()
   fireEvent.click(button('All 13 cities'))
   expect(dispatch).not.toHaveBeenCalled()
-  expect(screen.getByText("This can use up to 75 of the month's 1,000 free searches.")).toBeInTheDocument()
+  expect(screen.getByText("This can use up to 87 of the month's 1,000 free searches.")).toBeInTheDocument()
   fireEvent.click(button('Search all 13'))
   expect(dispatch.mock.calls[0][0]).toMatchObject({ type: 'choosePlace', place: { ids: { length: 13 } } })
 })
