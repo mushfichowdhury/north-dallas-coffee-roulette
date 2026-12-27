@@ -53,10 +53,10 @@ test('distance works once location is shared', () => {
 })
 
 test('the count and the lock button change together', () => {
-  show([makeShop({ id: 'a', rating: 4.8 }), makeShop({ id: 'b', rating: 4.6 }), makeShop({ id: 'c', rating: 3.9 })])
+  show([makeShop({ id: 'a', rating: 4.8 }), makeShop({ id: 'b', rating: 4.6 }), makeShop({ id: 'c', rating: 4.1 })])
   expect(heading()).toHaveTextContent('3 shops match')
   expect(button('Lock in 3 shops')).toBeInTheDocument()
-  fireEvent.click(document.querySelector('[name=quick-rating]')!)
+  fireEvent.click(document.querySelector('[name="quick-4.5"]')!)
   expect(heading()).toHaveTextContent('2 shops match')
   fireEvent.click(button('Lock in 2 shops'))
   expect(latest.screen).toBe('spin')
@@ -179,7 +179,7 @@ test('chains start hidden, local shops with several locations stay, and one tap 
   expect(quick).toBeChecked()
   expect(rows()).toHaveLength(4)
   expect(screen.queryByText("Dunkin'")).toBeNull()
-  expect(button('All filters (1)')).toBeInTheDocument()
+  expect(button('All filters (2)')).toBeInTheDocument()
   fireEvent.click(quick)
   expect(rows()).toHaveLength(5)
   expect(screen.getByText("Dunkin'")).toBeInTheDocument()
@@ -189,4 +189,15 @@ test('when every match is a chain it offers to show chains again', () => {
   show([makeShop({ name: "Dunkin'" })])
   fireEvent.click(button('Remove the "no chains" filter'))
   expect(rows()).toHaveLength(1)
+})
+
+test('starts with shops rated 4.0 and up, and one tap brings back the rest', () => {
+  show([makeShop({ id: 'low', rating: 3.9 }), makeShop({ id: 'ok', rating: 4 }), makeShop({ id: 'new', rating: null })])
+  const quick = document.querySelector('[name="quick-4"]')!
+  expect(quick).toBeChecked()
+  expect(screen.queryByText('Shop low')).toBeNull()
+  expect(screen.getByText('Shop ok')).toBeInTheDocument()
+  expect(screen.getByText('Shop new').closest('li')).toHaveTextContent(/Rating \?unknown/)
+  fireEvent.click(quick)
+  expect(screen.getByText('Shop low')).toBeInTheDocument()
 })

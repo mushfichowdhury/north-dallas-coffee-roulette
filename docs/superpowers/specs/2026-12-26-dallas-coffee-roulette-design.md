@@ -78,7 +78,7 @@ refused, or nothing listed is nearby, it says so and points to the city list.
 
 | Filter | Choices |
 |---|---|
-| Rating | Any, 4.0+, 4.3+, 4.5+, 4.7+ |
+| Rating | Any, 4.0+ (on from the start), 4.3+, 4.5+, 4.7+ |
 | Reviews | Any, 50+, 200+, 500+ |
 | Price | $ to $$$$, several allowed |
 | Open | Any, open now, open for at least another hour |

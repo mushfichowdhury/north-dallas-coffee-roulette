@@ -51,7 +51,7 @@ export type Action =
 export const initialState: State = {
   screen: 'starting', sample: false, place: null, here: null, shops: [], search: 0,
   loading: [], loaded: [], failed: [], incomplete: [], loadError: null,
-  filters: { ...NO_FILTERS, noChains: true }, sort: 'rating', removed: [], locked: [], draw: null, autoSpin: false, notice: null,
+  filters: { ...NO_FILTERS, minRating: 4, noChains: true }, sort: 'rating', removed: [], locked: [], draw: null, autoSpin: false, notice: null,
 }
 
 export const keysFor = (place: Place): SearchKey[] => (place.kind === 'near' ? ['near'] : place.ids)

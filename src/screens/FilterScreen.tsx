@@ -107,7 +107,9 @@ export function FilterScreen({ state, dispatch }: Props) {
         <>
           <div className="mt-5 flex flex-wrap gap-2">
             <Choice type="checkbox" name="quick-open" checked={filters.open === 'now'} onPick={() => setFilters({ ...filters, open: filters.open === 'now' ? 'any' : 'now' })}>Open now</Choice>
-            <Choice type="checkbox" name="quick-rating" checked={filters.minRating === 4.5} onPick={() => setFilters({ ...filters, minRating: filters.minRating === 4.5 ? null : 4.5 })}>4.5+</Choice>
+            {([4, 4.5] as const).map((r) => (
+              <Choice key={r} type="checkbox" name={`quick-${r}`} checked={filters.minRating === r} onPick={() => setFilters({ ...filters, minRating: filters.minRating === r ? null : r })}>{`${r.toFixed(1)}+`}</Choice>
+            ))}
             <Choice type="checkbox" name="quick-chains" checked={filters.noChains} onPick={() => setFilters({ ...filters, noChains: !filters.noChains })}>No chains</Choice>
             <button type="button" className="choice font-bold" onClick={() => sheet.current?.showModal()}>All filters{active > 0 && ` (${active})`}</button>
           </div>

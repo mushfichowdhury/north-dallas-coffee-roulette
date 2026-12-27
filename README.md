@@ -71,6 +71,7 @@ leaves people who are already in signed in for up to 30 days.
 - If no winner has a photo, check your key: Google's free demo key leaves photos out.
 - Google's terms don't allow saving names, scores or hours. They stay in the page's memory
   and are gone on reload.
+- The list starts with shops rated 4.0 and up. Shops with no Google rating still show.
 - Chains start hidden; tap "No chains" to show them. Google doesn't label chains, so this
   hides only the names listed in `src/domain/chains.ts`, and local shops with several
   locations stay. Add a name there if a chain slips through.
