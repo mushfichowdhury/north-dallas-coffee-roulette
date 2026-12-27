@@ -34,7 +34,7 @@ test('offers every filter choice; distance waits for a location', () => {
   const choices = (group: string) =>
     [...sheet.getByRole('group', { name: group }).querySelectorAll('label')].map((l) => l.textContent)
   expect(choices('Chains')).toEqual(['Show all', 'No chains'])
-  expect(choices('Rating')).toEqual(['Any', '4.0+', '4.3+', '4.5+', '4.7+'])
+  expect(choices('Rating')).toEqual(['All (4.0+)', '4.3+', '4.5+', 'Top rated (4.7+)'])
   expect(choices('Reviews')).toEqual(['Any', '50+', '200+', '500+'])
   expect(choices('Price')).toEqual(['$', '$$', '$$$', '$$$$'])
   expect(choices('Open')).toEqual(['Any time', 'Open now', 'Open for another hour'])
@@ -53,10 +53,10 @@ test('distance works once location is shared', () => {
 })
 
 test('the count and the lock button change together', () => {
-  show([makeShop({ id: 'a', rating: 4.8 }), makeShop({ id: 'b', rating: 4.6 }), makeShop({ id: 'c', rating: 4.1 })])
+  show([makeShop({ id: 'a', rating: 4.8 }), makeShop({ id: 'b', rating: 4.7 }), makeShop({ id: 'c', rating: 4.6 })])
   expect(heading()).toHaveTextContent('3 shops match')
   expect(button('Lock in 3 shops')).toBeInTheDocument()
-  fireEvent.click(document.querySelector('[name="quick-4.5"]')!)
+  fireEvent.click(document.querySelector('[name=quick-top]')!)
   expect(heading()).toHaveTextContent('2 shops match')
   fireEvent.click(button('Lock in 2 shops'))
   expect(latest.screen).toBe('spin')
@@ -148,7 +148,7 @@ test('explains coming back after ruling out every shop', () => {
 
 test('near me with nothing nearby points to the cities', () => {
   show([], { place: { kind: 'near', here: { lat: 40, lng: -90 } }, loaded: ['near'] })
-  expect(screen.getByText('None of our cities have a coffee shop within 5 miles of you.')).toBeInTheDocument()
+  expect(screen.getByText('None of our cities have a coffee shop rated 4.0 or higher within 5 miles of you.')).toBeInTheDocument()
   fireEvent.click(button('Pick a city'))
   expect(latest.screen).toBe('cities')
 })
@@ -179,7 +179,7 @@ test('chains start hidden, local shops with several locations stay, and one tap 
   expect(quick).toBeChecked()
   expect(rows()).toHaveLength(4)
   expect(screen.queryByText("Dunkin'")).toBeNull()
-  expect(button('All filters (2)')).toBeInTheDocument()
+  expect(button('All filters (1)')).toBeInTheDocument()
   fireEvent.click(quick)
   expect(rows()).toHaveLength(5)
   expect(screen.getByText("Dunkin'")).toBeInTheDocument()
@@ -191,13 +191,8 @@ test('when every match is a chain it offers to show chains again', () => {
   expect(rows()).toHaveLength(1)
 })
 
-test('starts with shops rated 4.0 and up, and one tap brings back the rest', () => {
-  show([makeShop({ id: 'low', rating: 3.9 }), makeShop({ id: 'ok', rating: 4 }), makeShop({ id: 'new', rating: null })])
-  const quick = document.querySelector('[name="quick-4"]')!
-  expect(quick).toBeChecked()
-  expect(screen.queryByText('Shop low')).toBeNull()
-  expect(screen.getByText('Shop ok')).toBeInTheDocument()
-  expect(screen.getByText('Shop new').closest('li')).toHaveTextContent(/Rating \?unknown/)
-  fireEvent.click(quick)
-  expect(screen.getByText('Shop low')).toBeInTheDocument()
+test('top rated shops are labeled', () => {
+  show([makeShop({ id: 'top', rating: 4.7 }), makeShop({ id: 'ok', rating: 4.6 })])
+  expect(screen.getByText('Shop top').closest('li')).toHaveTextContent('Top rated')
+  expect(screen.getByText('Shop ok').closest('li')).not.toHaveTextContent('Top rated')
 })

@@ -78,7 +78,7 @@ refused, or nothing listed is nearby, it says so and points to the city list.
 
 | Filter | Choices |
 |---|---|
-| Rating | Any, 4.0+ (on from the start), 4.3+, 4.5+, 4.7+ |
+| Rating | All (4.0+), 4.3+, 4.5+, Top rated (4.7+) |
 | Reviews | Any, 50+, 200+, 500+ |
 | Price | $ to $$$$, several allowed |
 | Open | Any, open now, open for at least another hour |
@@ -90,6 +90,9 @@ refused, or nothing listed is nearby, it says so and points to the city list.
 - Changing filters never makes another Google request.
 - **Unknown details:** a shop Google marks "no" is hidden. A shop with no answer
   stays and shows "?". A "Confirmed only" switch hides those too.
+- **Only shops rated 4.0 and up are listed.** Lower and unrated shops never leave the server.
+  Shops at 4.7 and up carry a "Top rated" label. Ratings are always live, because Google
+  doesn't allow saving them.
 - **No chains** hides only names on a built-in list, because Google doesn't label chains.
   Local shops with several locations, such as Lemma and Pax & Beneficia, stay.
 - Permanently or temporarily closed shops never appear.

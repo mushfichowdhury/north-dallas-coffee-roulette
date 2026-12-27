@@ -33,6 +33,7 @@ test('shows the winner and its details, and focuses its name', async () => {
   expect(h1).toHaveTextContent('Blue Cup')
   expect(h1).toHaveFocus()
   expect(detail('Rating')).toHaveTextContent('4.7 from 1,234 reviews')
+  expect(screen.getByText('Top rated')).toBeInTheDocument()
   expect(detail('Price')).toHaveTextContent('$$')
   expect(detail('Today')).toHaveTextContent('Open 24 hours')
   expect(detail('Address')).toHaveTextContent('1 Elm St, Plano, TX 75023')
@@ -40,6 +41,7 @@ test('shows the winner and its details, and focuses its name', async () => {
 
 test('missing details say so', async () => {
   await show(makeShop({ rating: null, reviewCount: null, price: null, hours: null }))
+  expect(screen.queryByText('Top rated')).toBeNull()
   for (const term of ['Rating', 'Price', 'Today']) expect(detail(term)).toHaveTextContent('Not listed')
 })
 

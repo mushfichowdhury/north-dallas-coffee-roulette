@@ -90,7 +90,7 @@ test('filtering and changing screens makes no request and stores nothing', async
   await calls[0].reply(200, ok('x'))
   await act(async () => {
     const { dispatch, state } = h.result.current
-    dispatch({ type: 'setFilters', filters: { ...NO_FILTERS, minRating: 4 } })
+    dispatch({ type: 'setFilters', filters: { ...NO_FILTERS, minRating: 4.5 } })
     dispatch({ type: 'lockIn', shops: state.shops })
     dispatch({ type: 'goTo', screen: 'filter' })
   })

@@ -3,6 +3,7 @@ import { useLocate } from '../app/useLocate'
 import { AMENITIES } from '../domain/amenities'
 import { NO_FILTERS } from '../domain/filters'
 import { shopCount } from '../domain/format'
+import { TOP_RATING } from '../domain/rating'
 import type { Filters, LatLng, Price } from '../domain/types'
 
 type Props = {
@@ -14,7 +15,7 @@ type Props = {
   onLocated: (here: LatLng) => void
 }
 
-const RATINGS = [null, 4.0, 4.3, 4.5, 4.7] as const
+const RATINGS = [[null, 'All (4.0+)'], [4.3, '4.3+'], [4.5, '4.5+'], [TOP_RATING, 'Top rated (4.7+)']] as const
 const REVIEWS = [null, 50, 200, 500] as const
 const PRICES: Price[] = [1, 2, 3, 4]
 const OPEN = [['any', 'Any time'], ['now', 'Open now'], ['hour', 'Open for another hour']] as const
@@ -63,8 +64,8 @@ export function FilterSheet({ ref, filters, count, here, onChange, onLocated }: 
           <Choice name="chains" checked={filters.noChains} onPick={() => set({ noChains: true })}>No chains</Choice>
         </Group>
         <Group title="Rating">
-          {RATINGS.map((r) => (
-            <Choice key={r} name="rating" checked={filters.minRating === r} onPick={() => set({ minRating: r })}>{r === null ? 'Any' : `${r.toFixed(1)}+`}</Choice>
+          {RATINGS.map(([value, label]) => (
+            <Choice key={label} name="rating" checked={filters.minRating === value} onPick={() => set({ minRating: value })}>{label}</Choice>
           ))}
         </Group>
         <Group title="Reviews">

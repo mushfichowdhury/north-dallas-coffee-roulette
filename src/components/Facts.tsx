@@ -1,5 +1,6 @@
 import { clockTime } from '../domain/format'
 import { isAlwaysOpen, openStatus } from '../domain/hours'
+import { isTopRated } from '../domain/rating'
 import type { Shop } from '../domain/types'
 
 export function Unknown({ what }: { what: string }) {
@@ -28,4 +29,8 @@ export function Score({ shop }: { shop: Shop }) {
       )}
     </>
   )
+}
+
+export function TopRated({ shop }: { shop: Shop }) {
+  return isTopRated(shop) ? <span className="rounded bg-gold px-1.5 py-0.5 font-bold text-brown">Top rated</span> : null
 }

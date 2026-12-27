@@ -31,7 +31,7 @@ export function CitiesScreen({ state, dispatch }: Props) {
   return (
     <main className="mx-auto w-full max-w-5xl grow px-5 pt-8 lg:px-10 lg:pt-14">
       <Heading className="text-[clamp(3.25rem,17.5vw,6.5rem)]">Where to?</Heading>
-      <p className="mt-3 max-w-[34ch] text-lg">Pick one city or a few, and we'll find their coffee shops.</p>
+      <p className="mt-3 max-w-[34ch] text-lg">Pick one city or a few, and we'll find coffee shops rated 4.0 and up.</p>
 
       <fieldset className="mt-6">
         <legend className="sr-only">Cities</legend>

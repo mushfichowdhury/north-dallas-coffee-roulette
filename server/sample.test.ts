@@ -36,7 +36,7 @@ test('without a key the shops route serves samples and never calls Google', asyn
   const fetcher = vi.fn<typeof fetch>()
   const city = await (await handleShops(ask({ city: 'frisco' }), {}, fetcher)).json()
   expect(city).toMatchObject({ sample: true, mayBeIncomplete: false })
-  expect(city.shops).toHaveLength(4)
+  expect(city.shops).toHaveLength(3) // the fourth is rated below 4.0
   const near = await (await handleShops(ask({ near: { lat: 33.06, lng: -96.74 } }), {}, fetcher)).json()
   expect(near.shops.length).toBeGreaterThan(0)
   expect(fetcher).not.toHaveBeenCalled()

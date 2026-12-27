@@ -9,7 +9,7 @@ const ask = (body: unknown, signedIn = true) =>
     method: 'POST', body: JSON.stringify(body), headers: signedIn ? { cookie: cookie() } : {},
   })
 const place = (id: string, city: string, latitude = 33.02, longitude = -96.7) => ({
-  id, displayName: { text: id }, formattedAddress: `${id} St`, location: { latitude, longitude },
+  id, rating: 4.5, displayName: { text: id }, formattedAddress: `${id} St`, location: { latitude, longitude },
   addressComponents: [{ longText: city, types: ['locality'] }], types: ['coffee_shop'], googleMapsUri: 'https://maps.google.com',
 })
 const google = (body: unknown, status = 200) => vi.fn<typeof fetch>(async () => Response.json(body, { status }))
@@ -75,4 +75,20 @@ test.each(['', 'places/a/photos/../../x', 'https://evil.test', 'places/a/photos/
   const fetcher = google({})
   expect((await handlePhoto(photo(name), env, fetcher)).status).toBe(400)
   expect(fetcher).not.toHaveBeenCalled()
+})
+
+test('shops below 4.0, or without a rating, never leave the server', async () => {
+  const rated = (id: string, rating?: number) => ({
+    id, displayName: { text: id }, types: ['coffee_shop'], location: { latitude: 32.95, longitude: -96.83 }, rating,
+    addressComponents: [{ longText: 'Addison', types: ['locality'] }],
+  })
+  const google = async () => Response.json({ places: [rated('low', 3.9), rated('ok', 4), rated('new'), rated('top', 4.9)] })
+  const env = { GOOGLE_PLACES_KEY: 'k', APP_PASSCODE: 'p', SESSION_SECRET: 's' }
+  const cookie = createSession('s', new Date()).split(';')[0]
+  const post = (headers = {}) => new Request('https://app.test/api/shops', { method: 'POST', headers, body: JSON.stringify({ city: 'addison' }) })
+  const live = await (await handleShops(post({ cookie }), env, google)).json()
+  expect(live.shops.map((s: { id: string }) => s.id)).toEqual(['ok', 'top'])
+  const sample = await (await handleShops(post(), {})).json()
+  expect(sample.shops.length).toBeGreaterThan(0)
+  expect(sample.shops.every((s: { rating: number | null }) => s.rating !== null && s.rating >= 4)).toBe(true)
 })

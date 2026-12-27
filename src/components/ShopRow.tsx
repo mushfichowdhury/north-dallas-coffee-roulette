@@ -3,7 +3,7 @@ import { amenityName } from '../domain/amenities'
 import { milesBetween } from '../domain/filters'
 import { shortAddress } from '../domain/format'
 import type { Amenity, Context, Shop } from '../domain/types'
-import { OpenNow, Price, Score, Unknown } from './Facts'
+import { OpenNow, Price, Score, TopRated, Unknown } from './Facts'
 
 type Props = { shop: Shop; context: Context; wanted: Amenity[]; onRemove: (id: string) => void }
 
@@ -20,7 +20,8 @@ export const ShopRow = memo(function ShopRow({ shop, context, wanted, onRemove }
           {address}
           {context.here && <span className="whitespace-nowrap">, {milesBetween(context.here, shop.location).toFixed(1)} miles</span>}
         </p>
-        <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 font-bold">
+        <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 font-bold">
+          <TopRated shop={shop} />
           <span><Price price={shop.price} /></span>
           <span><OpenNow shop={shop} now={context.now} /></span>
           {wanted.map((a) => (

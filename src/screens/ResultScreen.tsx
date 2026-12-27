@@ -2,7 +2,7 @@ import { useEffect, useState, type Dispatch, type ReactNode } from 'react'
 import { fetchPhoto } from '../app/client'
 import type { Action, State } from '../app/state'
 import { useNow } from '../app/useNow'
-import { Price } from '../components/Facts'
+import { Price, TopRated } from '../components/Facts'
 import { GoogleCredit } from '../components/GoogleCredit'
 import { Heading } from '../components/Heading'
 import { fitWords } from '../domain/format'
@@ -79,6 +79,7 @@ export function ResultScreen({ state, dispatch }: Props) {
         <div className="@container min-w-0 grow">
           <p className="text-lg font-bold">You're going to</p>
           <Heading className="mt-2 break-words text-gold" fontSize={fitWords(winner.name, winner.name.length > 18 ? LONG_NAME : SHORT_NAME)}>{winner.name}</Heading>
+          <p className="mt-4 empty:hidden"><TopRated shop={winner} /></p>
           <dl className="mt-7 max-w-xl">
             <Detail term="Rating">
               {rating === null ? 'Not listed' : `${rating.toFixed(1)}${reviewCount === null ? '' : ` from ${reviewCount.toLocaleString('en-US')} ${reviewCount === 1 ? 'review' : 'reviews'}`}`}

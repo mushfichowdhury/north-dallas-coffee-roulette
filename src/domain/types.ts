@@ -32,7 +32,7 @@ export type Shop = {
 }
 
 export type Filters = {
-  minRating: 4.0 | 4.3 | 4.5 | 4.7 | null
+  minRating: 4.3 | 4.5 | 4.7 | null
   minReviews: 50 | 200 | 500 | null
   prices: Price[]
   open: 'any' | 'now' | 'hour'

@@ -7,6 +7,7 @@ import { ShopRow } from '../components/ShopRow'
 import { filterShops, mostRestrictive, NO_FILTERS, sortShops } from '../domain/filters'
 import { listOf, shopCount } from '../domain/format'
 import { cityName } from '../domain/labels'
+import { TOP_RATING } from '../domain/rating'
 import type { FilterKey, Filters, Sort } from '../domain/types'
 
 type Props = { state: State; dispatch: Dispatch<Action> }
@@ -98,7 +99,7 @@ export function FilterScreen({ state, dispatch }: Props) {
       )}
       {nothingHere && (
         <>
-          <p className={`mt-3 ${lead}`}>{place?.kind === 'near' ? 'None of our cities have a coffee shop within 5 miles of you.' : "Google doesn't list any coffee shops there."}</p>
+          <p className={`mt-3 ${lead}`}>{place?.kind === 'near' ? 'None of our cities have a coffee shop rated 4.0 or higher within 5 miles of you.' : "Google doesn't list any coffee shops rated 4.0 or higher there."}</p>
           {pickCity}
         </>
       )}
@@ -107,9 +108,7 @@ export function FilterScreen({ state, dispatch }: Props) {
         <>
           <div className="mt-5 flex flex-wrap gap-2">
             <Choice type="checkbox" name="quick-open" checked={filters.open === 'now'} onPick={() => setFilters({ ...filters, open: filters.open === 'now' ? 'any' : 'now' })}>Open now</Choice>
-            {([4, 4.5] as const).map((r) => (
-              <Choice key={r} type="checkbox" name={`quick-${r}`} checked={filters.minRating === r} onPick={() => setFilters({ ...filters, minRating: filters.minRating === r ? null : r })}>{`${r.toFixed(1)}+`}</Choice>
-            ))}
+            <Choice type="checkbox" name="quick-top" checked={filters.minRating === TOP_RATING} onPick={() => setFilters({ ...filters, minRating: filters.minRating === TOP_RATING ? null : TOP_RATING })}>Top rated</Choice>
             <Choice type="checkbox" name="quick-chains" checked={filters.noChains} onPick={() => setFilters({ ...filters, noChains: !filters.noChains })}>No chains</Choice>
             <button type="button" className="choice font-bold" onClick={() => sheet.current?.showModal()}>All filters{active > 0 && ` (${active})`}</button>
           </div>
