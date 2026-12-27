@@ -172,13 +172,12 @@ test('credits Google for live results only', () => {
   expect(screen.queryByText('Google Maps')).toBeNull()
 })
 
-test('no chains hides them, and removing one branch does not bring the others back', () => {
-  const branches = ['a', 'b', 'c', 'd'].map((id) => makeShop({ id, name: 'Bean Barn' }))
-  show([...branches, makeShop({ id: 'dunkin', name: "Dunkin'" }), makeShop({ id: 'local', name: 'Blue Cup' })])
-  fireEvent.click(screen.getAllByRole('button', { name: /^Remove Bean Barn/ })[0])
+test('no chains hides chains and keeps local shops with several locations', () => {
+  const local = ['a', 'b', 'c', 'd'].map((id) => makeShop({ id, name: 'Lemma Coffee' }))
+  show([...local, makeShop({ id: 'dunkin', name: "Dunkin'" })])
   fireEvent.click(document.querySelector('[name=quick-chains]')!)
-  expect(rows()).toHaveLength(1)
-  expect(rows()[0]).toHaveTextContent('Blue Cup')
+  expect(rows()).toHaveLength(4)
+  expect(screen.queryByText("Dunkin'")).toBeNull()
   expect(button('All filters (1)')).toBeInTheDocument()
 })
 

@@ -1,3 +1,4 @@
+import { isChain } from './chains.js'
 import { openStatus, opensForAnother } from './hours.js'
 import type { Context, FilterKey, Filters, LatLng, Shop, Sort } from './types.js'
 
@@ -21,7 +22,7 @@ type Answer = boolean | null
 function answers(shop: Shop, f: Filters, c: Context): Answer[] {
   const result: Answer[] = f.amenities.map((a) => shop.amenities[a])
   const { minRating, minReviews, maxMiles } = f
-  if (f.noChains) result.push(!c.chains?.has(shop.id))
+  if (f.noChains) result.push(!isChain(shop.name))
   if (minRating !== null) result.push(shop.rating === null ? null : shop.rating >= minRating)
   if (minReviews !== null) result.push(shop.reviewCount === null ? null : shop.reviewCount >= minReviews)
   if (f.prices.length > 0) result.push(shop.price === null ? null : f.prices.includes(shop.price))

@@ -90,8 +90,8 @@ refused, or nothing listed is nearby, it says so and points to the city list.
 - Changing filters never makes another Google request.
 - **Unknown details:** a shop Google marks "no" is hidden. A shop with no answer
   stays and shows "?". A "Confirmed only" switch hides those too.
-- **No chains** hides names on a built-in list, plus any name at 4 or more loaded shops,
-  because Google doesn't label chains.
+- **No chains** hides only names on a built-in list, because Google doesn't label chains.
+  Local shops with several locations, such as Lemma and Pax & Beneficia, stay.
 - Permanently or temporarily closed shops never appear.
 - The x removes a shop for this session; "Restore" brings it back.
 - Sort by rating (default), review count or distance. Order never affects odds.
@@ -182,7 +182,8 @@ announced to screen readers, 44px touch targets, and no meaning by color alone.
 
 **Search details:** Text Search (New) for "coffee shop", limited to a
 rectangle, up to 3 pages. Results are deduplicated by place ID. Keep results typed as
-coffee shop, roastery, stand or cafe; drop internet cafes and cafeterias. Rectangles
+coffee shop, roastery, stand or cafe; drop internet cafes and cafeterias. Also keep
+restaurants and bakeries with "coffee" or "espresso" in their name. Rectangles
 overlap city borders, so keep only shops whose Google address is in a chosen city.
 Large cities such as Plano, Frisco and McKinney may exceed 60 results, so they are
 split into smaller rectangles during tuning. If any rectangle still hits 60, the page

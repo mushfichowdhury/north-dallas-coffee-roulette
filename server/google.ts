@@ -171,10 +171,17 @@ function toParking(options: Record<string, boolean> = {}): boolean | null {
   return answers.length > 0 ? answers.includes(true) : null
 }
 
+/** Google files some coffee shops under restaurants or bakeries, so a coffee name counts there too. */
+function servesCoffee({ types = [], displayName }: GooglePlace): boolean {
+  if (types.some((t) => COFFEE_TYPES.includes(t))) return true
+  const servesFood = types.some((t) => t === 'bakery' || t.endsWith('restaurant'))
+  return servesFood && /\b(coffee|espresso)\b/i.test(displayName?.text ?? '')
+}
+
 export function toShop(p: GooglePlace): Shop | null {
   const cityName = p.addressComponents?.find((c) => c.types?.includes('locality'))?.longText?.toLowerCase()
   const city = CITIES.find((c) => c.name.toLowerCase() === cityName)
-  const isCoffee = p.types?.some((t) => COFFEE_TYPES.includes(t)) && !EXCLUDED_TYPES.includes(p.primaryType ?? '')
+  const isCoffee = servesCoffee(p) && !EXCLUDED_TYPES.includes(p.primaryType ?? '')
   const isOpen = !p.businessStatus || p.businessStatus === 'OPERATIONAL'
   if (!city || !isCoffee || !isOpen || !p.location || !p.displayName) return null
   const amenities = Object.fromEntries(SIMPLE_AMENITIES.map((a) => [a, p[a] ?? null]))

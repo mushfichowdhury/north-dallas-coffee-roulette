@@ -4,7 +4,6 @@ import { useNow } from '../app/useNow'
 import { Choice, FilterSheet } from '../components/FilterSheet'
 import { GoogleCredit } from '../components/GoogleCredit'
 import { ShopRow } from '../components/ShopRow'
-import { findChains } from '../domain/chains'
 import { filterShops, mostRestrictive, NO_FILTERS, sortShops } from '../domain/filters'
 import { listOf, shopCount } from '../domain/format'
 import { cityName } from '../domain/labels'
@@ -24,9 +23,7 @@ const countActive = (f: Filters) =>
 export function FilterScreen({ state, dispatch }: Props) {
   const { filters, here, shops, removed, loading, failed, place } = state
   const now = useNow()
-  // Counted over every loaded shop, so removing one branch can't make the rest look local.
-  const chains = useMemo(() => findChains(shops), [shops])
-  const context = useMemo(() => ({ now, here, chains }), [now, here, chains])
+  const context = useMemo(() => ({ now, here }), [now, here])
   const heading = useRef<HTMLHeadingElement>(null)
   const list = useRef<HTMLUListElement>(null)
   const sheet = useRef<HTMLDialogElement>(null)

@@ -143,3 +143,12 @@ test('a shop that never closes counts as open even if Google sends no date', () 
   expect(Date.parse(span.open)).toBeLessThanOrEqual(Date.now())
   expect(Date.parse(span.close) - Date.now()).toBeGreaterThan(24 * 3_600_000)
 })
+
+test('a coffee shop Google labels as a restaurant still counts, going by its name', () => {
+  const kept = (name: string, types: string[]) => toShop(place({ displayName: { text: name }, types, primaryType: types[0] })) !== null
+  expect(kept('Blue Cup Coffee', ['breakfast_restaurant', 'restaurant', 'food'])).toBe(true)
+  expect(kept('Blue Cup Espresso Bar', ['bakery', 'food'])).toBe(true)
+  expect(kept('Blue Cup Grill', ['breakfast_restaurant', 'restaurant', 'food'])).toBe(false)
+  expect(kept('Blue Cup Coffee', ['wholesaler', 'food'])).toBe(false)
+  expect(kept('Blue Cup Coffee', ['internet_cafe', 'restaurant'])).toBe(false)
+})

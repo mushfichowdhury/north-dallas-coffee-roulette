@@ -42,12 +42,7 @@ export type Filters = {
   confirmedOnly: boolean
 }
 
-export type Context = {
-  now: Date
-  here: LatLng | null
-  /** IDs from `findChains`. */
-  chains?: Set<string>
-}
+export type Context = { now: Date; here: LatLng | null }
 export type FilterKey = Exclude<keyof Filters, 'confirmedOnly'>
 export type Sort = 'rating' | 'reviews' | 'distance'
 
