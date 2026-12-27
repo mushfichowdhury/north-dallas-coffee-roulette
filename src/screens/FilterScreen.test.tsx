@@ -172,17 +172,21 @@ test('credits Google for live results only', () => {
   expect(screen.queryByText('Google Maps')).toBeNull()
 })
 
-test('no chains hides chains and keeps local shops with several locations', () => {
+test('chains start hidden, local shops with several locations stay, and one tap shows everything', () => {
   const local = ['a', 'b', 'c', 'd'].map((id) => makeShop({ id, name: 'Lemma Coffee' }))
   show([...local, makeShop({ id: 'dunkin', name: "Dunkin'" })])
-  fireEvent.click(document.querySelector('[name=quick-chains]')!)
+  const quick = document.querySelector('[name=quick-chains]')!
+  expect(quick).toBeChecked()
   expect(rows()).toHaveLength(4)
   expect(screen.queryByText("Dunkin'")).toBeNull()
   expect(button('All filters (1)')).toBeInTheDocument()
+  fireEvent.click(quick)
+  expect(rows()).toHaveLength(5)
+  expect(screen.getByText("Dunkin'")).toBeInTheDocument()
 })
 
 test('when every match is a chain it offers to show chains again', () => {
-  show([makeShop({ name: "Dunkin'" })], { filters: { ...initialState.filters, noChains: true } })
+  show([makeShop({ name: "Dunkin'" })])
   fireEvent.click(button('Remove the "no chains" filter'))
   expect(rows()).toHaveLength(1)
 })

@@ -83,7 +83,7 @@ refused, or nothing listed is nearby, it says so and points to the city list.
 | Price | $ to $$$$, several allowed |
 | Open | Any, open now, open for at least another hour |
 | Distance | 1, 3, 5 or 10 miles; only after sharing location |
-| Chains | Show all, no chains |
+| Chains | No chains (on from the start), show all |
 | Good to have | Outdoor seating, dogs, groups, parking, restroom, live music, breakfast, dine-in |
 
 - Filters combine with AND; several prices combine with OR.
