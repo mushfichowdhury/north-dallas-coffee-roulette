@@ -202,8 +202,8 @@ Listed price for the fields we need: 1,000 free requests a month, then $40 per 1
 These are planning estimates: they assume 4 large cities (Plano, Frisco, McKinney,
 Richardson) split into 4 rectangles each. Real counts come from tuning with your key.
 
-- Photo requests are billed separately. I haven't confirmed their price, so check it
-  at setup. Only the winner's photo is fetched.
+- Photo requests are billed separately: 1,000 free a month, then $7 per 1,000 (checked
+  2026-12-27). Only the winner's photo is fetched.
 - Moving between screens reuses loaded shops; reloading the page searches again.
 - "All cities" asks for confirmation first.
 - Set a hard daily request quota in Google Cloud. I suggest 100 a day. That allows

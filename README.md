@@ -26,8 +26,8 @@ Without a Google key it uses made-up shops, under a "Sample data" banner.
 1. In [Google Cloud](https://console.cloud.google.com), create a project, turn on
    billing, and enable **Places API (New)**.
 2. Create an API key. Under API restrictions, allow only Places API (New).
-3. **Set a daily limit.** On the API's quotas page, set text search requests to 100 a
-   day. Set a limit for photo requests too.
+3. **Set a daily limit.** On the [Quotas page](https://console.cloud.google.com/project/_/google/maps-apis/quotas),
+   set Places API (New) text search requests to 100 a day and photo requests to 32 a day.
 4. **Add a billing alert** under Billing, Budgets & alerts. An alert only tells you; the
    daily limit is what stops spending.
 5. Copy `.env.example` to `.env.local` and fill it in:
@@ -43,9 +43,15 @@ which would put them in the browser. The site won't search Google without a pass
 
 ### What it costs
 
-When checked in December 2026, searches had 1,000 free requests a month, then $40 per
-1,000. One city uses 3 to 12 requests, and all 13 use up to 75. Each result also loads
-one photo, billed separately; check its price on Google's pricing page.
+Checked in December 2026. Each has 1,000 free requests a month.
+
+| | After the free 1,000 | Used by |
+|---|---|---|
+| Text search | $40 per 1,000 | One city: up to 3 or 12 requests. All 13: up to 75 |
+| Photo | $7 per 1,000 | One per winner |
+
+At 100 searches a day, the most you could pay for searches is about $80 a month. A limit of
+32 a day stays within the free amount, but searching all 13 cities may not finish in one day.
 
 ## Publish on Vercel
 
