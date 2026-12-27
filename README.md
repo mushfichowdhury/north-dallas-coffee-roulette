@@ -21,7 +21,7 @@ npm run dev
 ## Change it
 
 - **Shops:** edit the list in `src/shops.ts`. Keep names under 24 characters so they fit on the wheel.
-- **Who wins:** change `WINNER` in the same file.
+- **Who wins, and what each spin says:** change `WINNER` and `ANSWERS` in the same file.
 - **Colors:** the top of `src/index.css`, and `SLICE` in `src/Wheel.tsx` for the wheel.
 
 ## Publish

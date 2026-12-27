@@ -115,3 +115,6 @@ export const CITIES = Object.keys(LIST)
 
 /** The wheel always lands here. */
 export const WINNER: Choice = { name: 'Make it at home' }
+
+/** What the first, second and third spins say. Later spins repeat the last one. */
+export const ANSWERS = [WINNER.name, 'Seriously, make it at home', 'Stop spinning. Get the hint. Make it at home']

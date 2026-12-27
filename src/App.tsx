@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Cup } from './Cup'
-import { CITIES, SHOPS, WINNER } from './shops'
+import { ANSWERS, CITIES, SHOPS, WINNER } from './shops'
 import { playTick, playWin } from './sound'
 import { dealWheel, landingAngle, REST_ANGLE } from './spin'
 import { Wheel } from './Wheel'
@@ -91,9 +91,9 @@ export function App() {
 
       <dialog ref={dialog} aria-labelledby="winner" className="window" onClose={reset}>
         <Cup className="mx-auto w-28 [@media(height<30rem)]:hidden" />
-        <p className="blink mt-5 font-pixel text-base text-gold uppercase">Today's answer</p>
-        <h2 id="winner" className="mt-4 font-pixel text-2xl leading-normal text-balance text-white uppercase">
-          {WINNER.name}
+        <p className="blink mt-5 [@media(height<30rem)]:mt-0 font-pixel text-base text-gold uppercase">Today's answer</p>
+        <h2 id="winner" className="mt-4 font-pixel text-xl leading-normal text-balance text-white uppercase">
+          {ANSWERS[Math.min(Math.max(spins, 1), ANSWERS.length) - 1]}
         </h2>
         <button type="button" className="game-button mt-6 w-full" onClick={() => close('again')}>Spin again</button>
         <button type="button" className="plain-link mt-3 justify-center" onClick={() => close('')}>Close</button>

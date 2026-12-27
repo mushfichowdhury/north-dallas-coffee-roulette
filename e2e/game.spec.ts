@@ -15,7 +15,7 @@ async function checkScreen(page: Page) {
 }
 
 for (const [width, height] of [[320, 640], [390, 844], [820, 1180], [1280, 800], [844, 390]])
-  test(`spin twice at ${width} by ${height}, and home wins both`, async ({ page }) => {
+  test(`spin three times at ${width} by ${height}, and home always wins`, async ({ page }) => {
     const problems: string[] = []
     page.on('pageerror', (e) => problems.push(e.message))
     page.on('request', (r) => { if (!r.url().startsWith('http://localhost:4173')) problems.push(r.url()) })
@@ -41,14 +41,17 @@ for (const [width, height] of [[320, 640], [390, 844], [820, 1180], [1280, 800],
     const spin = page.getByRole('button', { name: 'Spin' })
     await expect(spin).toBeInViewport({ ratio: 1 })
     await spin.click()
-    const winner = page.getByRole('dialog').getByRole('heading', { name: 'Make it at home' })
-    await expect(winner).toBeVisible({ timeout: 8000 })
-    await expect(page.getByRole('button', { name: 'Close' })).toBeInViewport({ ratio: 1 })
-    await page.waitForTimeout(4000)
+    const dialog = page.getByRole('dialog')
+    for (const answer of ['Make it at home', 'Seriously, make it at home', 'Stop spinning. Get the hint. Make it at home']) {
+      await expect(dialog.getByRole('heading', { name: answer, exact: true })).toBeVisible({ timeout: 8000 })
+      await expect(page.getByRole('button', { name: 'Close' })).toBeInViewport({ ratio: 1 })
+      if (answer.startsWith('Stop')) break
+      await page.getByRole('button', { name: 'Spin again' }).click()
+      await expect(dialog).toBeHidden()
+    }
+    // Let the blinking label settle before checking contrast.
+    await page.waitForTimeout(3500)
     await checkScreen(page)
-    await page.getByRole('button', { name: 'Spin again' }).click()
-    await expect(winner).toBeHidden()
-    await expect(winner).toBeVisible({ timeout: 8000 })
     await page.keyboard.press('Escape')
     await expect(page.getByRole('button', { name: 'Spin', exact: true })).toBeVisible()
     expect(problems).toEqual([])
