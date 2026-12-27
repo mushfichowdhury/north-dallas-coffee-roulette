@@ -55,9 +55,14 @@ At 100 searches a day, the most you could pay for searches is about $80 a month.
 
 ## Publish on Vercel
 
-1. Import this repository in Vercel. It detects Vite and the `api` folder.
-2. Add the three settings above as environment variables for Production, marked sensitive.
-3. Deploy, open the site, and enter the passcode.
+1. Import this repository at [vercel.com/new](https://vercel.com/new) and deploy it with no
+   settings. The site opens with made-up shops, which shows that it works.
+2. Follow "Use real shops" above, then add the three settings as environment variables for
+   Production, marked sensitive.
+3. Redeploy, open the site, and enter the passcode.
+
+On Vercel's free plan, a private repository only deploys when the latest commit's author is
+the Vercel account owner.
 
 To sign everyone out, change `SESSION_SECRET` and redeploy. Changing only the passcode
 leaves people who are already in signed in for up to 30 days.
